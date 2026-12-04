@@ -420,6 +420,50 @@
         .fc-seg-red    { background: var(--status-todo); }
         .fc-seg-now    { background: var(--ink); }
 
+        /* chrono par carte : relancé à chaque nouvelle carte */
+        .fc-score-row { align-items: center; }
+        .fc-timer { flex: 1; margin-left: 18px; display: flex; align-items: center; gap: 12px; }
+        .fc-timer-time {
+            min-width: 76px;
+            font: 500 30px/1 var(--f-mono);
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -.02em;
+        }
+        .fc-timer-bar { flex: 1; height: 8px; background: var(--line); }
+        .fc-timer-fill { height: 100%; width: 100%; background: var(--ink); transition: width .25s linear; }
+        .fc-timer-btn, .fc-timer-select {
+            height: 32px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--ink-soft);
+            font: 400 11.5px var(--f-ui);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .fc-timer-btn { width: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+        .fc-timer-btn svg { width: 15px; height: 15px; }
+        .fc-timer-select { padding: 0 8px; }
+        .fc-timer-btn:hover, .fc-timer-select:hover { border-color: var(--ink); color: var(--ink); }
+        .fc-timer.paused .fc-timer-time { color: var(--ink-faint); }
+        .fc-timer.paused .fc-timer-fill { background: var(--ink-faint); }
+        .fc-timer.warn .fc-timer-time { color: var(--status-learning); }
+        .fc-timer.warn .fc-timer-fill { background: var(--status-learning); }
+        .fc-timer.up .fc-timer-time { color: var(--status-todo); animation: fc-timer-blink .5s steps(2, start) 2; }
+        .fc-timer.up .fc-timer-fill { background: var(--status-todo); }
+        .fc-timer.off { flex: 0; margin-left: auto; }
+        .fc-timer.off .fc-timer-bar, .fc-timer.off .fc-timer-time, .fc-timer.off .fc-timer-btn:not(.fc-audio-btn) { display: none; }
+        .fc-audio-btn.muted { color: var(--ink-faint); }
+        .fc-audio-btn.playing { border-color: var(--ink); color: var(--ink); }
+        /* liseré de chrono sur la carte elle-même, là où se porte le regard */
+        .fc-card-timer { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; z-index: 3; pointer-events: none; }
+        .fc-card-timer-fill { height: 100%; width: 100%; background: var(--on-ink-mute); transition: width .25s linear, background .2s; }
+        .fc-card-timer.warn .fc-card-timer-fill { background: var(--status-learning); }
+        .fc-card-timer.up .fc-card-timer-fill { background: var(--status-todo); }
+        .fc-card-timer.paused .fc-card-timer-fill { background: var(--ink-soft); }
+        .fc-card-timer.off { display: none; }
+        @keyframes fc-timer-blink { to { visibility: hidden; } }
+
         /* carte 3D */
         .card-perspective {
             perspective: 1600px;
@@ -1360,6 +1404,7 @@
 
         async function route() {
             const { page, args } = getRoute();
+            fcAudioStop();  // aucune boucle audio ne survit à un changement de page
             setNavActive(page);
             document.body.classList.toggle('lesson-mode', page === 'lesson' || page === 'exo');
             const el = document.getElementById('content');
@@ -2343,27 +2388,38 @@
             <div class="fc-score-row">
                 <span class="fc-score-ok" id="fc-score-ok">0 ok</span>
                 <span class="fc-score-ko" id="fc-score-ko">0 ko</span>
+                <div class="fc-timer" id="fc-timer" title="Chrono par carte · P = pause · S = son">
+                    <span class="fc-timer-time" id="fc-timer-time"></span>
+                    <div class="fc-timer-bar"><div class="fc-timer-fill" id="fc-timer-fill"></div></div>
+                    <button class="fc-timer-btn" id="fc-timer-pause" onclick="fcTimerToggle()" aria-label="Pause"><i data-lucide="pause"></i></button>
+                    <button class="fc-timer-btn fc-audio-btn" id="fc-audio-btn" onclick="fcAudioToggle()" title="Audio du mot en boucle · S"><i data-lucide="volume-2"></i></button>
+                    <select class="fc-timer-select" id="fc-timer-select" onchange="fcTimerSetDuration(this.value)" aria-label="Durée du chrono">
+                        ${FC_TIMER_CHOICES.map(s => `<option value="${s}" ${s === fcTimerDuration() ? 'selected' : ''}>${s ? s + ' s' : 'Sans chrono'}</option>`).join('')}
+                    </select>
+                </div>
             </div>
             <div class="fc-stage">
                 <div class="card-perspective" onclick="fcFlip()">
                     <div class="card-inner" id="fc-card-inner">
                         <div class="card-face card-front">
+                            <div class="fc-card-timer"><div class="fc-card-timer-fill"></div></div>
                             <div class="card-meta">
                                 <span id="fc-front-pos"></span>
                                 <span class="card-lang-badge" id="fc-front-lang">한글</span>
                             </div>
                             <div class="card-word" id="fc-front-word"></div>
                             <div class="card-sub" id="fc-front-sub"></div>
-                            <div class="card-hint">espace = retourner · 1 / 2 / 3 = noter</div>
+                            <div class="card-hint">espace = retourner · 1 / 2 / 3 = noter · P = pause · S = son</div>
                         </div>
                         <div class="card-face card-back">
+                            <div class="fc-card-timer"><div class="fc-card-timer-fill"></div></div>
                             <div class="card-meta">
                                 <span id="fc-back-pos"></span>
                                 <span class="card-lang-badge" id="fc-back-lang">Français</span>
                             </div>
                             <div class="card-word" id="fc-back-word"></div>
                             <div class="card-sub" id="fc-back-sub"></div>
-                            <div class="card-hint">espace = retourner · 1 / 2 / 3 = noter</div>
+                            <div class="card-hint">espace = retourner · 1 / 2 / 3 = noter · P = pause · S = son</div>
                         </div>
                     </div>
                 </div>
@@ -2457,7 +2513,179 @@
             if (rem) rem.textContent = _fc.words.filter((_, i) => !_fc.marks[i]).length;
             fcRenderSegments();
             fcUpdateLevelButtons();
+            fcTimerStart();  // chaque arrivée sur une carte relance le chrono
+            fcAudioStart();  // et la séquence audio de la carte
         }
+
+        // ── Chrono par carte ──
+        // Relancé à chaque rendu de carte (ouverture, note, passer, précédent,
+        // changement de mode). Durée réglable, mémorisée par appareil (localStorage) ;
+        // 0 = sans chrono. Calcul sur horodatage (pas de dérive si l'onglet ralentit).
+        const FC_TIMER_CHOICES = [15, 30, 45, 60, 90, 120, 0];
+        const FC_TIMER_DEFAULT = 60;
+        let _fcTimer = { total: 0, remaining: 0, endAt: 0, paused: false, interval: null };
+        function fcTimerDuration() {
+            const v = parseInt(localStorage.getItem('mew_fc_timer'), 10);
+            return FC_TIMER_CHOICES.includes(v) ? v : FC_TIMER_DEFAULT;
+        }
+        function fcTimerStop() {
+            if (_fcTimer.interval) clearInterval(_fcTimer.interval);
+            _fcTimer.interval = null;
+        }
+        function fcTimerLeft() {
+            return _fcTimer.paused ? _fcTimer.remaining : Math.max(0, _fcTimer.endAt - Date.now());
+        }
+        function fcTimerSetPauseIcon() {
+            const btn = document.getElementById('fc-timer-pause');
+            if (!btn) return;
+            btn.innerHTML = `<i data-lucide="${_fcTimer.paused ? 'play' : 'pause'}"></i>`;
+            btn.setAttribute('aria-label', _fcTimer.paused ? 'Reprendre' : 'Pause');
+            lucide.createIcons();
+        }
+        function fcTimerStart() {
+            fcTimerStop();
+            const box = document.getElementById('fc-timer');
+            if (!box) return;
+            const secs = fcTimerDuration();
+            _fcTimer.paused = false;
+            box.className = 'fc-timer' + (secs ? '' : ' off');
+            document.querySelectorAll('.fc-card-timer').forEach(el => el.className = 'fc-card-timer' + (secs ? '' : ' off'));
+            if (!secs) return;
+            _fcTimer.total = secs * 1000;
+            _fcTimer.remaining = _fcTimer.total;
+            _fcTimer.endAt = Date.now() + _fcTimer.total;
+            _fcTimer.paused = false;
+            fcTimerSetPauseIcon();
+            fcTimerTick();
+            _fcTimer.interval = setInterval(fcTimerTick, 200);
+        }
+        function fcTimerTick() {
+            const box = document.getElementById('fc-timer');
+            if (!box) { fcTimerStop(); return; }  // page quittée
+            const left = fcTimerLeft();
+            const s = Math.ceil(left / 1000);
+            document.getElementById('fc-timer-time').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+            const pct = `${(left / _fcTimer.total) * 100}%`;
+            document.getElementById('fc-timer-fill').style.width = pct;
+            document.querySelectorAll('.fc-card-timer-fill').forEach(f => f.style.width = pct);
+            [box, ...document.querySelectorAll('.fc-card-timer')].forEach(el => {
+                el.classList.remove('off');
+                el.classList.toggle('paused', _fcTimer.paused);
+                el.classList.toggle('warn', left > 0 && left <= 10000);
+                el.classList.toggle('up', left === 0);
+            });
+            if (left === 0) { fcTimerStop(); setTimeout(() => { if (document.getElementById('fc-timer')) fcNav(1); }, 600); }  // temps écoulé : carte suivante (sans note)
+        }
+        window.fcTimerToggle = function () {
+            if (!_fcTimer.interval && !_fcTimer.paused) return;  // fini ou désactivé
+            if (_fcTimer.paused) {
+                _fcTimer.endAt = Date.now() + _fcTimer.remaining;
+                _fcTimer.paused = false;
+            } else {
+                _fcTimer.remaining = fcTimerLeft();
+                _fcTimer.paused = true;
+            }
+            fcTimerSetPauseIcon();
+            fcTimerTick();
+            fcAudioStart();  // la boucle audio suit la pause du chrono
+        };
+        window.fcTimerSetDuration = function (v) {
+            localStorage.setItem('mew_fc_timer', String(parseInt(v, 10)));
+            fcTimerStart();
+            document.getElementById('fc-timer-select')?.blur();  // rend la main aux raccourcis clavier
+        };
+
+        // ── Audio de la carte en boucle ──
+        // Fichiers pré-générés par tools/gen_audio.py dans content/audio/{clé}.mp3,
+        // clé = sha1(préfixe + texte brut du CSV)[:16] : "" mot KR, "fr|" traduction,
+        // "ks|" phrase KR, "fs|" phrase FR. Séquence jouée en boucle jusqu'à la fin
+        // du chrono : (mot KR → traduction) × FC_AUDIO_WORD_REPS, puis phrase KR →
+        // phrase FR, puis on recommence. Démarre dès que le 한글 est visible (de suite
+        // pour une carte 한글 → FR, au retournement pour FR → 한글) ; retourner la carte
+        // ne la relance pas. Coupée quand le chrono est en pause, reprise au clip en cours.
+        const FC_AUDIO_GAP = 1500;       // ms de silence entre deux clips
+        const FC_AUDIO_WORD_REPS = 2;    // répétitions du couple mot KR → traduction
+        let _fcAudio = { el: null, timer: null, token: 0, list: [], pos: 0, cardKey: null, running: false };
+        function fcAudioOn() { return localStorage.getItem('mew_fc_audio') !== '0'; }
+        async function fcAudioKey(prefix, text) {
+            const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(prefix + text));
+            return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+        }
+        async function fcAudioPlaylist(w) {
+            const url = async (p, t) => t ? `content/audio/${await fcAudioKey(p, t)}.mp3` : null;
+            const [kw, fw, ks, fs] = await Promise.all([url('', w.hangul), url('fr|', w.french), url('ks|', w.example), url('fs|', w.translated)]);
+            const list = [];
+            for (let i = 0; i < FC_AUDIO_WORD_REPS; i++) list.push(kw, fw);
+            list.push(ks, fs);
+            return list.filter(Boolean);
+        }
+        // Coupe le son sans oublier où on en est (pause du chrono).
+        function fcAudioHalt() {
+            _fcAudio.token++;
+            _fcAudio.running = false;
+            clearTimeout(_fcAudio.timer);
+            if (_fcAudio.el) { _fcAudio.el.onended = _fcAudio.el.onerror = null; _fcAudio.el.pause(); _fcAudio.el = null; }
+            document.getElementById('fc-audio-btn')?.classList.remove('playing');
+        }
+        // Arrêt complet (changement de carte / de page, fin de série).
+        function fcAudioStop() { fcAudioHalt(); _fcAudio.cardKey = null; _fcAudio.list = []; _fcAudio.pos = 0; }
+        function fcAudioRenderBtn() {
+            const btn = document.getElementById('fc-audio-btn');
+            if (!btn) return;
+            btn.classList.toggle('muted', !fcAudioOn());
+            btn.innerHTML = `<i data-lucide="${fcAudioOn() ? 'volume-2' : 'volume-x'}"></i>`;
+            lucide.createIcons();
+        }
+        function fcAudioPlayAt(token, misses) {
+            if (token !== _fcAudio.token || !document.getElementById('fc-card-inner')) return;
+            const list = _fcAudio.list;
+            if (!list.length || misses >= list.length) { fcAudioHalt(); return; }  // aucun fichier dispo
+            const el = new Audio(list[_fcAudio.pos % list.length]);
+            _fcAudio.el = el;
+            const next = (miss) => {
+                if (token !== _fcAudio.token) return;
+                _fcAudio.pos = (_fcAudio.pos + 1) % list.length;
+                _fcAudio.timer = setTimeout(() => fcAudioPlayAt(token, miss ? misses + 1 : 0), miss ? 0 : FC_AUDIO_GAP);
+            };
+            el.onended = () => next(false);
+            el.onerror = () => next(true);  // clip pas encore généré : on saute
+            el.play().then(() => document.getElementById('fc-audio-btn')?.classList.add('playing'))
+                .catch(err => { if (err.name === 'NotAllowedError') fcAudioHalt(); });  // son bloqué avant 1re interaction
+        }
+        // (Re)prend la lecture de la carte courante. Nouvelle carte → séquence depuis
+        // le début ; même carte (retournement, reprise après pause) → on ne relance
+        // pas ce qui joue déjà, et on reprend au clip en cours.
+        async function fcAudioStart() {
+            fcAudioRenderBtn();
+            const w = _fc.words?.[_fc.idx];
+            const cardKey = w ? `${_fc.idx}|${w.hangul}` : null;
+            if (cardKey !== _fcAudio.cardKey) fcAudioStop();
+            if (!w || !fcAudioOn() || _fcTimer.paused) { fcAudioHalt(); return; }
+            if (_fcAudio.running) return;  // déjà en cours sur cette carte : on ne relance pas
+            // 1er démarrage seulement quand le 한글 est visible ; une fois lancée sur
+            // cette carte, la séquence continue même si on la retourne côté FR.
+            const krVisible = fcDir() === 'kr' || _fc.flipped;
+            if (!krVisible && _fcAudio.cardKey !== cardKey) return;
+            fcAudioHalt();
+            _fcAudio.running = true;
+            const token = _fcAudio.token;
+            if (_fcAudio.cardKey !== cardKey) {
+                _fcAudio.cardKey = cardKey;
+                _fcAudio.list = await fcAudioPlaylist(w);
+                _fcAudio.pos = 0;
+                if (token !== _fcAudio.token) return;  // carte changée pendant le calcul
+            }
+            fcAudioPlayAt(token, 0);
+        }
+        window.fcAudioToggle = function () {
+            localStorage.setItem('mew_fc_audio', fcAudioOn() ? '0' : '1');
+            fcAudioStart();
+        };
+        // Les navigateurs bloquent le son avant toute interaction : à la première
+        // touche / au premier clic, on relance la carte courante.
+        ['keydown', 'pointerdown'].forEach(evt => document.addEventListener(evt, () => {
+            if (document.getElementById('fc-card-inner') && fcAudioOn()) { _fcAudio.running = false; fcAudioStart(); }
+        }, { once: true, capture: true }));
 
         // Barre de segments : un segment par carte de la session, coloré par la
         // note donnée. Le segment courant est en encre, les non notés en filet.
@@ -2471,7 +2699,7 @@
             }).join('');
         }
 
-        window.fcFlip = function () { _fc.flipped = !_fc.flipped; document.getElementById('fc-card-inner').classList.toggle('flipped', _fc.flipped); };
+        window.fcFlip = function () { _fc.flipped = !_fc.flipped; document.getElementById('fc-card-inner').classList.toggle('flipped', _fc.flipped); fcAudioStart(); };
         window.fcNav = function (dir) {
             const total = _fc.words.length;
             const next = _fc.idx + dir;
@@ -2516,6 +2744,8 @@
             const playEls = document.querySelectorAll('.fc-stage,.fc-progress-row,.fc-score-row,.fc-segments');
             if (_fc.words.length === 0) {
                 document.getElementById('fc-empty-state').style.display = '';
+                fcTimerStop();
+                fcAudioStop();
                 playEls.forEach(el => el.style.display = 'none');
             } else {
                 document.getElementById('fc-empty-state').style.display = 'none';
@@ -2537,6 +2767,8 @@
             fcNav(0);
         };
         function fcShowEnd() {
+            fcTimerStop();
+            fcAudioStop();
             document.getElementById('fc-end-screen').style.display = '';
             document.getElementById('fc-end-score').textContent = `${_fc.correct} / ${_fc.words.length}`;
             document.querySelectorAll('.fc-stage,.fc-progress-row,.fc-score-row,.fc-segments').forEach(el => el.style.display = 'none');
@@ -2545,7 +2777,7 @@
         document.addEventListener('keydown', e => {
             if (!document.getElementById('fc-card-inner')) return;
             // e.target peut être `document` (pas de .matches) — d'où le garde-fou
-            if (e.target instanceof Element && e.target.closest('input,textarea')) return;
+            if (e.target instanceof Element && e.target.closest('input,textarea,select')) return;
             if (e.key === ' ') { e.preventDefault(); fcFlip(); }
             if (e.key === 'ArrowRight') { e.preventDefault(); fcNav(1); }
             if (e.key === 'ArrowLeft') { e.preventDefault(); fcNav(-1); }
@@ -2553,6 +2785,10 @@
             if (e.key === '1') { e.preventDefault(); fcMark('red'); }
             if (e.key === '2') { e.preventDefault(); fcMark('orange'); }
             if (e.key === '3') { e.preventDefault(); fcMark('green'); }
+            // P = pause / reprise du chrono
+            if (e.key === 'p' || e.key === 'P') { e.preventDefault(); fcTimerToggle(); }
+            // S = audio du mot on / off
+            if (e.key === 's' || e.key === 'S') { e.preventDefault(); fcAudioToggle(); }
         });
 
         // ================================================================
