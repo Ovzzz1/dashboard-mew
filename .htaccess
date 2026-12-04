@@ -2,4 +2,4 @@
 <FilesMatch "^(CLAUDE|HANDOFF|CONFIG|README)\.md$|^requirements\.txt$|^\.gitignore$|^\.htaccess$">
     Require all denied
 </FilesMatch>
-RedirectMatch 404 ^/(data|cache|\.claude)(/|$)
+RedirectMatch 404 ^/(data|cache|tools|\.claude)(/|$)
