@@ -1,26 +1,29 @@
 /* ================================================================
-   Mew — 한국어 공부 · Charte « Hanji »
-   Encre + papier. Filets, pas d'ombres. Aucun arrondi.
-   Pastels = décoration seule. Vert/orange/rouge = statuts seuls.
+   Mew — 한국어 공부 · Charte « Encre » (déc. 2026, ex-« Hanji »)
+   Encre + papier, cartes arrondies, ombres douces.
+   Vert/orange/rouge = statuts seuls.
    ================================================================ */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
 
 /* ================================================================
    1. TOKENS
    ================================================================ */
 :root {
-    /* base : encre + blanc, rien d'autre */
+    /* ---- Charte « Encre » (déc. 2026) : le noir et blanc d'origine,
+       avec cartes arrondies, ombres douces et texte plus lisible. ---- */
     --ink:         #17191a;
-    --ink-soft:    #4c4f50;
-    --ink-mute:    #8e9192;
+    --ink-soft:    #45494b;
+    --ink-mute:    #7d8183;
     --ink-faint:   #b4b6b7;
-    --paper:       #ffffff;
-    --paper-alt:   #fafbfc;
-    --line:        #ededeb;
-    --line-soft:   #f2f2f0;
+    --paper:       #ffffff;   /* cartes, panneaux */
+    --paper-alt:   #fafafa;
+    --page:        #f4f4f2;   /* fond de page */
+    --line:        #e6e6e3;
+    --line-soft:   #efefec;
     --line-strong: #17191a;
 
-    /* accents pastel — décoratifs UNIQUEMENT */
+    /* accents pastel — décoratifs */
     --pastel-red:  #c98d92;
     --pastel-blue: #8fa8cc;
     --accent-red:  #b0545c;
@@ -35,20 +38,28 @@
     --status-todo:     #cd2e3a;
     --status-none:     #dcdcda;
 
-    /* surfaces encre (sidebar, cartes pleines) */
+    /* surfaces encre (menu, versos de cartes) */
     --ink-surface: #17191a;
-    --ink-line:    #2a2d2e;
+    --ink-line:    #2c2f30;
     --ink-ghost:   #1f2223;
     --on-ink:      #ffffff;
     --on-ink-soft: #c6c9ca;
     --on-ink-mute: #8b8f90;
     --on-ink-dim:  #6a6e6f;
 
-    /* typographie */
+    /* typographie : Pretendard (lisible) pour l'interface, serifs d'origine
+       pour les titres et le coréen */
     --f-kr:   'Noto Serif KR', serif;
     --f-ed:   'Newsreader', serif;
-    --f-ui:   'Outfit', system-ui, sans-serif;
-    --f-mono: 'JetBrains Mono', monospace;
+    --f-ui:   'Pretendard', system-ui, sans-serif;
+    --f-mono: 'Pretendard', system-ui, sans-serif;
+
+    /* arrondis */
+    --r-lg: 24px;
+    --r-md: 16px;
+    --r-sm: 11px;
+    --r-pill: 999px;
+    --elev: 0 1px 2px rgba(23, 25, 26, .04), 0 12px 30px -18px rgba(23, 25, 26, .22);
 
     --sidebar-w: 236px;
     --transition: all .18s cubic-bezier(.4, 0, .2, 1);
@@ -58,21 +69,21 @@
        var(--green), var(--red), var(--border)… directement dans le HTML. */
     --bg:          #ffffff;
     --bg-card:     #ffffff;
-    --bg-card-alt: #fafbfc;
-    --bg-hover:    #fafbfc;
-    --border:      #ededeb;
+    --bg-card-alt: #fafafa;
+    --bg-hover:    #fafafa;
+    --border:      #e6e6e3;
     --text:        #17191a;
-    --text-dim:    #4c4f50;
-    --text-muted:  #8e9192;
+    --text-dim:    #45494b;
+    --text-muted:  #7d8183;
     --accent:      #17191a;
-    --accent-dim:  #4c4f50;
+    --accent-dim:  #45494b;
     --accent-glow: rgba(23, 25, 26, .06);
     --green:       #2f9e5f;
     --orange:      #d98b1f;
     --red:         #cd2e3a;
-    --radius:      0;
-    --radius-sm:   0;
-    --radius-xs:   0;
+    --radius:      16px;
+    --radius-sm:   11px;
+    --radius-xs:   8px;
     --shadow:      none;
 }
 
@@ -80,7 +91,7 @@
 
 body {
     font-family: var(--f-ui);
-    background: var(--paper);
+    background: var(--page);
     color: var(--ink);
     line-height: 1.6;
     min-height: 100vh;
@@ -239,7 +250,7 @@ body {
 .side-book {
     padding: 10px;
     background: rgba(255, 255, 255, .06);
-    color: #9fa2a3;
+    color: var(--on-ink-mute);
     font: 400 13px var(--f-ui);
     text-decoration: none;
     transition: var(--transition);
@@ -264,7 +275,7 @@ body {
 .side-deck { margin-top: 22px; }
 .side-deck-scope {
     font: 400 12.5px/1.7 var(--f-ui);
-    color: #9fa2a3;
+    color: var(--on-ink-mute);
     margin-bottom: 10px;
 }
 .side-deck-stats { display: flex; gap: 6px; }
@@ -281,7 +292,7 @@ body {
     font: 400 9px var(--f-ui);
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: #7f8384;
+    color: var(--on-ink-dim);
 }
 
 /* bloc progression en pied de sidebar (maquette vocabulaire) */
@@ -300,7 +311,7 @@ body {
     justify-content: space-between;
     margin-top: 8px;
     font: 400 10px var(--f-mono);
-    color: #7f8384;
+    color: var(--on-ink-dim);
 }
 
 .sidebar-footer {
@@ -331,9 +342,9 @@ body {
 }
 .sidebar-footer-text .kr {
     font-family: var(--f-kr);
-    color: #7f8384;
+    color: var(--on-ink-dim);
 }
-.side-teacher-sub { color: #5e6263; }
+.side-teacher-sub { color: var(--on-ink-dim); }
 
 .sidebar-overlay {
     display: none;
@@ -362,8 +373,7 @@ body {
     content: '';
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--pastel-red) 0 50%, var(--pastel-blue) 50% 100%);
+    height: 0;
 }
 
 .topbar-toggle {
@@ -399,15 +409,7 @@ body {
 .main-wrap {
     margin-left: var(--sidebar-w);
     min-height: 100vh;
-    background: var(--paper);
-}
-
-/* bandeau supérieur 5px, deux moitiés pastel */
-.main-wrap::before {
-    content: '';
-    display: block;
-    height: 5px;
-    background: linear-gradient(90deg, var(--pastel-red) 0 50%, var(--pastel-blue) 50% 100%);
+    background: var(--page);
 }
 
 main {
@@ -617,7 +619,7 @@ main {
     font-weight: 500;
 }
 .ch-pill .count { color: var(--ink-faint); margin-left: 5px; font-family: var(--f-ui); }
-.ch-pill.active .count { color: #9fa2a3; }
+.ch-pill.active .count { color: var(--on-ink-mute); }
 
 /* ================================================================
    9. BARRE DE RECHERCHE + TOGGLES (ligne unique entre deux filets)
@@ -1248,7 +1250,7 @@ main {
     .vocab-title-group h1 .kr { font-size: 20px; }
 
     .vocab-header { flex-direction: column; gap: 14px; }
-    .stats-bar { flex-direction: column; }
+    .stats-bar { display: grid; grid-template-columns: 1fr 1fr; }
     .books-grid, .week-grid, .yt-grid, .fc-chapters-grid { grid-template-columns: 1fr; }
 
     /* table vocab → cartes empilées */
@@ -1282,3 +1284,30 @@ main {
     .modal { padding: 20px 18px; }
     .hero h1, .vocab-title-group h1 { font-size: 26px; }
 }
+
+/* ================================================================
+   19. ARRONDIS, élévation douce (déc. 2026)
+   Couche posée par-dessus les composants « Hanji » (carrés, filets) :
+   cartes = crème arrondie + ombre légère ; contrôles = arrondis moyens ;
+   étiquettes = pilules.
+   ================================================================ */
+.book-card, .stat-card, .lesson-card, .fc-chapter-card, .week-card, .yt-card,
+.vocab-table-wrap, .modal, .empty-state, .fc-end {
+    border-radius: var(--r-lg);
+    background: var(--paper);
+    border-color: transparent;
+    box-shadow: var(--elev);
+    overflow: hidden;
+}
+.btn-primary, .btn-secondary, .dl-btn, .practice-btn, .test-btn, .add-word-btn,
+.toggle-btn, .form-input, .form-textarea, .search-box, .lvl-filter-btn,
+.fc-chapter-all-btn, .yt-more-btn, .side-book, .fc-week-chip, .modal-close,
+.topbar-toggle {
+    border-radius: var(--r-md);
+}
+.sidebar-link, .side-chap { border-radius: var(--r-sm); }
+.ch-pill, .topic-tag, .book-level, .level-group-badge { border-radius: var(--r-pill); }
+.mastery-bar, .side-progress-bar { border-radius: var(--r-pill); overflow: hidden; }
+.yt-thumb-wrap, .yt-embed-wrap { border-radius: var(--r-md); overflow: hidden; }
+.sidebar-logo, .topbar-logo { border-radius: 50%; }
+.side-teacher-badge { border-radius: 11px; }

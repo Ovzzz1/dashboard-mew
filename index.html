@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="static/mew.png">
     <!-- ?v= = empreinte du contenu de style.css : à rebumper à chaque modif
          de la feuille, sinon les navigateurs gardent l'ancienne en cache. -->
-    <link rel="stylesheet" href="static/style.css?v=6fe18775">
+    <link rel="stylesheet" href="static/style.css?v=33a1f42c">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         /* ================================================================
@@ -21,63 +21,57 @@
            A. LEÇON — visionneuse + panneau exo
            ================================================================ */
         .lesson-viewer-bar {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            padding: 0 0 12px;
-            margin-bottom: 22px;
-            border-bottom: 1px solid var(--line);
-            max-width: 1350px;
+            display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+            margin-bottom: 18px; max-width: 1350px;
         }
         .lesson-viewer-bar > a:first-child {
-            font: 400 12px var(--f-ui);
-            color: var(--ink);
-            text-decoration: none;
-            border-bottom: 1px solid var(--ink);
-            padding-bottom: 1px;
+            font: 600 14px var(--f-ui); color: var(--ink); text-decoration: none;
+            background: var(--paper); border-radius: var(--r-md); padding: 9px 15px; box-shadow: var(--elev);
         }
-        .lesson-viewer-bar > a:first-child:hover { color: var(--ink-soft); border-color: var(--ink-soft); }
-        .lesson-viewer-bar .crumb {
-            font: 400 10px var(--f-mono);
-            letter-spacing: .1em;
-            text-transform: none;
-            color: var(--ink-faint);
-        }
+        .lesson-viewer-bar > a:first-child:hover { background: var(--ink); color: var(--paper); }
+        .lesson-viewer-bar .crumb { font: 500 14px var(--f-ui); letter-spacing: 0; text-transform: none; color: var(--ink-mute); }
+        .lesson-viewer-bar .dl-btn { margin-left: auto; }
 
         #lesson-frame {
-            width: 100%;
-            max-width: 1350px;
-            border: 1px solid var(--line);
-            height: 1200px;
-            display: block;
-            background: var(--paper);
+            width: 100%; max-width: 1350px; height: 1200px; display: block;
+            border: 0; background: var(--paper);
+            opacity: 0; transition: opacity .15s ease;
         }
+        #lesson-frame.ready { opacity: 1; }
 
         /* Vue leçon : pleine largeur + scroll de page */
-        body.lesson-mode main { max-width: 100%; padding: 34px 42px 60px; }
+        body.lesson-mode main { max-width: 100%; padding: 30px 36px 60px; }
 
         .lesson-layout {
             display: grid;
-            /* 320px suffisent à la liste « Exo 1..10 » ; le reste revient au
-               texte de la leçon, qui était à l'étroit à 440px. */
-            grid-template-columns: minmax(0, 1fr) 320px;
-            gap: 26px;
-            align-items: start;
-            max-width: 1800px;
+            /* texte de la leçon + colonne sommaire / exercices */
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 24px; align-items: start; max-width: 1500px;
         }
-        .lesson-layout.no-exos { grid-template-columns: minmax(0, 1350px); }
         .lesson-layout #lesson-frame { max-width: 100%; }
+        .lesson-side {
+            position: sticky; top: 16px; max-height: calc(100vh - 32px);
+            display: flex; flex-direction: column; gap: 14px; min-height: 0;
+        }
+        .lesson-toc {
+            background: var(--paper); border-radius: var(--r-lg); box-shadow: var(--elev);
+            padding: 16px 10px 10px; overflow-y: auto; flex: 0 1 auto; min-height: 0;
+        }
+        .lesson-toc-head { font: 700 13px var(--f-ui); color: var(--ink-mute); padding: 0 10px 8px; }
+        .lesson-toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+        .lesson-toc li { counter-increment: toc; }
+        .lesson-toc button {
+            display: flex; gap: 10px; width: 100%; text-align: left; border: 0; background: none; cursor: pointer;
+            padding: 9px 10px; border-radius: 12px; font: 500 14px/1.4 var(--f-ui); color: var(--ink-soft);
+        }
+        .lesson-toc button::before { content: counter(toc); flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--f-ui); background: var(--line-soft); color: var(--ink-mute); margin-top: 1px; }
+        .lesson-toc button:hover { background: var(--line-soft); color: var(--ink); }
+        .lesson-toc button.on { background: var(--ink); color: var(--paper); }
+        .lesson-toc button.on::before { background: rgba(255, 255, 255, .18); color: var(--paper); }
 
         .exo-side {
-            position: sticky;
-            top: 16px;
-            max-height: calc(100vh - 32px);
-            display: flex;
-            flex-direction: column;
-            background: var(--paper);
-            border: 1px solid var(--line);
-            overflow: hidden;
+            display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0;
+            background: var(--paper); overflow: hidden;
         }
         .exo-side-head {
             display: flex;
@@ -327,231 +321,162 @@
         .fc-hero h1 { font: 300 34px/1.1 var(--f-ed); color: var(--ink); }
         .fc-hero p { margin-top: 8px; font: 400 12.5px var(--f-ui); color: var(--ink-mute); }
 
-        .fc-mode-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-        .fc-mode-btn {
-            padding: 7px 13px;
-            border: 1px solid var(--line);
-            background: transparent;
-            color: var(--ink-soft);
-            font: 400 11.5px var(--f-ui);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-        .fc-mode-btn:hover { border-color: var(--ink); color: var(--ink); }
-        .fc-mode-btn.active {
-            background: var(--ink);
-            border-color: var(--ink);
-            color: var(--paper);
-            font-weight: 500;
-        }
 
-        .fc-progress-row {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 8px;
+        /* ---- Lecteur de cartes (déc. 2026) ----
+           Une carte, un chrono en anneau, les notes sous le pouce.
+           Réglages (sens, niveaux, durée, mélange, son) dans un panneau. */
+        .fcx {
+            max-width: 640px; margin: 0 auto;
+            display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px;
+            min-height: calc(100dvh - 120px);
         }
-        .fc-counter { font: 400 10px var(--f-mono); color: var(--ink-mute); white-space: nowrap; }
-        .fc-progress-bar { flex: 1; height: 4px; background: var(--line); }
-        .fc-progress-fill { height: 100%; background: var(--ink); transition: width .25s ease; }
-
-        .fc-score-row { display: flex; gap: 14px; margin-bottom: 18px; }
-        .fc-score-ok { font: 400 10px var(--f-mono); color: var(--status-known); }
-        .fc-score-ko { font: 400 10px var(--f-mono); color: var(--status-todo); }
-
-        /* scène : carte à gauche, colonne de notation à droite (maquette) */
-        .fc-stage {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 280px;
-            gap: 20px;
-            align-items: stretch;
-            margin-bottom: 16px;
+        .fcx-top { display: flex; align-items: center; gap: 10px; }
+        .fcx-icon {
+            width: 42px; height: 42px; flex: none; border-radius: var(--r-md);
+            display: grid; place-items: center; border: 0; cursor: pointer;
+            background: var(--line-soft); color: var(--ink-soft); text-decoration: none;
+            transition: background .15s, color .15s;
         }
+        .fcx-icon:hover { background: var(--line); color: var(--ink); }
+        .fcx-icon svg { width: 20px; height: 20px; }
+        .fcx-icon.muted { color: var(--ink-faint); }
+        .fcx-where { flex: 1; min-width: 0; }
+        .fcx-title { font: 700 20px/1.2 var(--f-ed); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .fcx-sub { font: 400 12.5px var(--f-ui); color: var(--ink-mute); margin-top: 2px; }
 
-        /* colonne de notation 1 / 2 / 3 */
-        .fc-rates { display: flex; flex-direction: column; gap: 10px; }
-        .fc-rate {
-            flex: 1;
-            border: 1px solid var(--line);
-            background: transparent;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 6px;
-            text-align: left;
-            cursor: pointer;
-            font-family: var(--f-ui);
-            transition: var(--transition);
+        .fcx-segs { display: flex; gap: 4px; }
+        .fcx-seg { flex: 1; height: 5px; border-radius: 99px; background: var(--line); transition: background .2s; }
+        .fcx-seg.now { background: var(--ink); }
+        .fcx-seg.red { background: var(--status-todo); }
+        .fcx-seg.orange { background: var(--status-learning); }
+        .fcx-seg.green { background: var(--status-known); }
+
+        .fcx-stage { display: grid; min-height: 0; perspective: 1400px; }
+        .fcx-card {
+            position: relative; min-height: 380px; height: 100%; cursor: pointer;
+            transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3, .7, .2, 1);
+            -webkit-tap-highlight-color: transparent; outline: none;
         }
-        .fc-rate-label {
-            font: 400 10px var(--f-ui);
-            letter-spacing: .18em;
-            text-transform: uppercase;
+        .fcx-card.flipped { transform: rotateY(180deg); }
+        .fcx-card:focus-visible .fcx-face { box-shadow: 0 0 0 3px var(--accent-blue); }
+        .fcx-face {
+            --fc-ink: var(--ink); --fc-ink-2: var(--ink-soft); --fc-mute: var(--ink-mute); --fc-chip: var(--tint-blue);
+            --fc-ring: var(--status-known); --fc-ring-track: var(--line-soft);
+            position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            border-radius: 30px; background: var(--paper); color: var(--fc-ink);
+            box-shadow: 0 2px 0 var(--line), 0 18px 40px -20px rgba(23, 25, 26, .35);
+            display: flex; flex-direction: column; padding: 18px 22px 24px; overflow: hidden;
         }
-        .fc-rate-sub { font: 400 12.5px/1.6 var(--f-ui); color: var(--ink-mute); }
-
-        .fc-rate-red .fc-rate-label    { color: var(--status-todo); }
-        .fc-rate-orange .fc-rate-label { color: var(--status-learning); }
-        .fc-rate-green .fc-rate-label  { color: var(--status-known); }
-
-        .fc-rate:hover { border-color: var(--ink); }
-        /* la note « acquis » est la carte pleine encre de la maquette */
-        .fc-rate-green { background: var(--ink-surface); border-color: var(--ink-surface); }
-        .fc-rate-green .fc-rate-label { color: #7fbf8f; }
-        .fc-rate-green .fc-rate-sub { color: var(--on-ink-soft); }
-        .fc-rate-green:hover { background: var(--ink-soft); border-color: var(--ink-soft); }
-
-        /* note déjà attribuée au mot courant */
-        .fc-rate.active { box-shadow: inset 0 0 0 1.5px currentColor; }
-        .fc-rate-red.active    { border-color: var(--status-todo); }
-        .fc-rate-orange.active { border-color: var(--status-learning); }
-        .fc-rate-green.active  { box-shadow: inset 0 0 0 1.5px #7fbf8f; }
-
-        .fc-rate-nav { display: flex; gap: 6px; }
-        .fc-rate-nav .fc-btn { flex: 1; justify-content: center; text-align: center; }
-        .fc-rate-nav .fc-btn.primary { margin-left: 0; }
-
-        /* barre de segments : une case par carte de la session */
-        .fc-segments { display: flex; gap: 5px; margin-bottom: 22px; }
-        .fc-seg { flex: 1; height: 4px; background: var(--line); }
-        .fc-seg-green  { background: var(--status-known); }
-        .fc-seg-orange { background: var(--status-learning); }
-        .fc-seg-red    { background: var(--status-todo); }
-        .fc-seg-now    { background: var(--ink); }
-
-        /* chrono par carte : relancé à chaque nouvelle carte */
-        .fc-score-row { align-items: center; }
-        .fc-timer { flex: 1; margin-left: 18px; display: flex; align-items: center; gap: 12px; }
-        .fc-timer-time {
-            min-width: 76px;
-            font: 500 30px/1 var(--f-mono);
-            color: var(--ink);
-            font-variant-numeric: tabular-nums;
-            letter-spacing: -.02em;
+        .fcx-back {
+            transform: rotateY(180deg); background: var(--ink-surface);
+            --fc-ink: var(--on-ink); --fc-ink-2: var(--on-ink-soft); --fc-mute: var(--on-ink-mute); --fc-chip: var(--ink-line);
+            --fc-ring: var(--on-ink); --fc-ring-track: var(--ink-line);
         }
-        .fc-timer-bar { flex: 1; height: 8px; background: var(--line); }
-        .fc-timer-fill { height: 100%; width: 100%; background: var(--ink); transition: width .25s linear; }
-        .fc-timer-btn, .fc-timer-select {
-            height: 32px;
-            border: 1px solid var(--line);
-            background: transparent;
-            color: var(--ink-soft);
-            font: 400 11.5px var(--f-ui);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-        .fc-timer-btn { width: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
-        .fc-timer-btn svg { width: 15px; height: 15px; }
-        .fc-timer-select { padding: 0 8px; }
-        .fc-timer-btn:hover, .fc-timer-select:hover { border-color: var(--ink); color: var(--ink); }
-        .fc-timer.paused .fc-timer-time { color: var(--ink-faint); }
-        .fc-timer.paused .fc-timer-fill { background: var(--ink-faint); }
-        .fc-timer.warn .fc-timer-time { color: var(--status-learning); }
-        .fc-timer.warn .fc-timer-fill { background: var(--status-learning); }
-        .fc-timer.up .fc-timer-time { color: var(--status-todo); animation: fc-timer-blink .5s steps(2, start) 2; }
-        .fc-timer.up .fc-timer-fill { background: var(--status-todo); }
-        .fc-timer.off { flex: 0; margin-left: auto; }
-        .fc-timer.off .fc-timer-bar, .fc-timer.off .fc-timer-time, .fc-timer.off .fc-timer-btn:not(.fc-audio-btn) { display: none; }
-        .fc-audio-btn.muted { color: var(--ink-faint); }
-        .fc-audio-btn.playing { border-color: var(--ink); color: var(--ink); }
-        /* liseré de chrono sur la carte elle-même, là où se porte le regard */
-        .fc-card-timer { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; z-index: 3; pointer-events: none; }
-        .fc-card-timer-fill { height: 100%; width: 100%; background: var(--on-ink-mute); transition: width .25s linear, background .2s; }
-        .fc-card-timer.warn .fc-card-timer-fill { background: var(--status-learning); }
-        .fc-card-timer.up .fc-card-timer-fill { background: var(--status-todo); }
-        .fc-card-timer.paused .fc-card-timer-fill { background: var(--ink-soft); }
-        .fc-card-timer.off { display: none; }
-        @keyframes fc-timer-blink { to { visibility: hidden; } }
+        .fcx-face-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+        .fcx-lang { font: 500 11.5px var(--f-ui); letter-spacing: .06em; color: var(--fc-mute); padding: 5px 11px; border-radius: 99px; background: var(--fc-chip); }
+        .fcx-tools { display: flex; align-items: center; gap: 8px; }
+        .fcx-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; opacity: 0; transition: opacity .2s; }
+        .fcx.is-playing .fcx-eq { opacity: 1; }
+        .fcx-eq i { width: 3px; border-radius: 2px; background: var(--fc-mute); animation: fcx-eq 1s ease-in-out infinite; }
+        .fcx-eq i:nth-child(1) { height: 6px; } .fcx-eq i:nth-child(2) { height: 12px; animation-delay: .15s; } .fcx-eq i:nth-child(3) { height: 8px; animation-delay: .3s; }
+        @keyframes fcx-eq { 50% { transform: scaleY(.4); } }
 
-        /* carte 3D */
-        .card-perspective {
-            perspective: 1600px;
-            cursor: pointer;
-            min-height: 380px;
-        }
-        .card-inner {
-            position: relative;
-            width: 100%;
-            min-height: 380px;
-            transform-style: preserve-3d;
-            transition: transform .5s cubic-bezier(.4, 0, .2, 1);
-        }
-        .card-inner.flipped { transform: rotateY(180deg); }
+        /* chrono en anneau : toucher = pause */
+        .fcx-timer { position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 0; background: none; cursor: pointer; padding: 0; }
+        .fcx-timer svg.ring { position: absolute; inset: 0; transform: rotate(-90deg); }
+        .fcx-timer .trk { stroke: var(--fc-ring-track); }
+        .fcx-timer .val { stroke: var(--fc-ring); transition: stroke-dashoffset .25s linear, stroke .2s; }
+        .fcx-timer b { position: relative; font: 600 13px var(--f-ui); font-variant-numeric: tabular-nums; color: var(--fc-ink); }
+        .fcx-timer .pz { display: none; position: relative; width: 14px; height: 14px; color: var(--fc-ink); }
+        .fcx-timer.warn .val { stroke: var(--status-learning); }
+        .fcx-timer.up .val { stroke: var(--status-todo); }
+        .fcx-timer.paused .val { stroke: var(--fc-mute); }
+        .fcx-timer.paused b { display: none; }
+        .fcx-timer.paused .pz { display: block; }
 
-        .card-face {
-            position: absolute;
-            inset: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            background: var(--ink-surface);
-            color: var(--on-ink);
-            padding: 36px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        /* filigrane 한글 décoratif */
-        .card-face::after {
-            content: '한';
-            position: absolute;
-            right: -40px; bottom: -70px;
-            font: 300 260px/1 var(--f-kr);
-            color: var(--ink-ghost);
-            pointer-events: none;
-            user-select: none;
-        }
-        .card-back { transform: rotateY(180deg); }
-        .card-back::after { content: '글'; }
+        .fcx-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 12px 0; min-height: 0; text-align: center; }
+        .fcx-word { font: 700 clamp(42px, 12vw, 80px)/1.12 var(--f-kr); color: var(--fc-ink); word-break: keep-all; overflow-wrap: anywhere; }
+        .fcx-word.l { font-size: clamp(30px, 8.5vw, 52px); }
+        .fcx-word.fr { font: 600 clamp(28px, 7.5vw, 44px)/1.18 var(--f-ui); }
+        .fcx-word.fr.l { font-size: clamp(22px, 5.8vw, 32px); }
+        .fcx-ex { font: 400 17px/1.6 var(--f-kr); color: var(--fc-ink-2); word-break: keep-all; }
+        .fcx-expl { font: 400 13.5px/1.55 var(--f-ui); color: var(--fc-mute); }
+        .fcx-hint { text-align: center; font: 400 12.5px var(--f-ui); color: var(--fc-mute); }
 
-        /* bandeau haut de carte : position dans le paquet + langue affichée */
-        .card-meta {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            font: 400 10px var(--f-ui);
-            letter-spacing: .22em;
-            text-transform: uppercase;
-            color: var(--on-ink-mute);
+        /* « Commencer » : ce toucher autorise le son dès la 1re carte */
+        .fcx-start {
+            position: absolute; inset: 0; z-index: 5; border-radius: 30px; cursor: pointer;
+            display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center;
+            background: rgba(255, 255, 255, .84); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
         }
-        .card-lang-badge { color: var(--pastel-red); }
+        .fcx-start-btn { padding: 15px 30px; border-radius: 99px; border: 0; cursor: pointer; background: var(--ink); color: var(--paper); font: 600 16px var(--f-ui); display: inline-flex; gap: 10px; align-items: center; }
+        .fcx-start-btn svg { width: 18px; height: 18px; }
+        .fcx-start p { font: 400 13px var(--f-ui); color: var(--ink-mute); }
 
-        /* 84px est la taille de la maquette pour un mot court type 오해.
-           Les gloses françaises étant bien plus longues, la taille descend
-           par paliers selon la longueur réelle (classe posée par fcRenderCard),
-           sinon le mot déborde et chasse la phrase d'exemple hors de la carte. */
-        .card-word {
-            position: relative;
-            font: 500 84px/1.1 var(--f-kr);
-            color: var(--on-ink);
-            margin: auto 0 0;
-            word-break: break-word;
-            hyphens: auto;
+        .fcx-actions { display: grid; gap: 8px; }
+        .fcx-rates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .fcx-rate {
+            --dot: var(--ink-faint);
+            height: 60px; border-radius: 18px; border: 0; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+            font: 600 14.5px var(--f-ui); color: var(--ink); background: var(--paper);
+            box-shadow: 0 1px 0 var(--line); transition: transform .1s, background .15s, color .15s;
         }
-        .card-word.len-s  { font-size: 64px; }
-        .card-word.len-m  { font-size: 48px; }
-        .card-word.len-l  { font-size: 36px; line-height: 1.2; }
-        .card-word.len-xl { font-size: 28px; line-height: 1.25; }
-        .card-front .card-word,
-        .card-back .card-word { margin-top: auto; }
+        .fcx-rate::before { content: ''; width: 8px; height: 8px; border-radius: 50%; margin-bottom: 4px; background: var(--dot); }
+        .fcx-rate small { font: 400 11.5px var(--f-ui); color: var(--ink-mute); }
+        .fcx-rate.red { --dot: var(--status-todo); } .fcx-rate.orange { --dot: var(--status-learning); } .fcx-rate.green { --dot: var(--status-known); }
+        .fcx-rate:hover { background: #fff; }
+        .fcx-rate:active { transform: scale(.97); }
+        .fcx-rate.active { box-shadow: inset 0 0 0 2px var(--dot); }
+        .fcx-nav { display: flex; justify-content: space-between; }
+        .fcx-nav button { border: 0; background: none; cursor: pointer; font: 500 13.5px var(--f-ui); color: var(--ink-mute); padding: 8px 4px; }
+        .fcx-nav button:hover:not(:disabled) { color: var(--ink); }
+        .fcx-nav button:disabled { opacity: .35; cursor: default; }
+        .fcx .empty-state { text-align: center; padding: 28px; }
+        .fcx .empty-state button { margin-top: 12px; }
 
-        .card-sub {
-            position: relative;
-            margin: 18px 0 auto;
-            padding-top: 18px;
-            border-top: 1px solid var(--ink-line);
+        /* panneau de réglages : feuille du bas (mobile), panneau latéral (ordinateur) */
+        .fcx-veil { position: fixed; inset: 0; z-index: 300; background: rgba(10, 12, 14, .35); opacity: 0; pointer-events: none; transition: opacity .2s; }
+        .fcx-veil.open { opacity: 1; pointer-events: auto; }
+        .fcx-sheet {
+            position: fixed; left: 0; right: 0; bottom: 0; z-index: 301; max-width: 640px; margin: 0 auto;
+            background: var(--paper); color: var(--ink); border-radius: 24px 24px 0 0;
+            padding: 10px 22px calc(26px + env(safe-area-inset-bottom));
+            transform: translateY(105%); transition: transform .28s cubic-bezier(.3, .7, .2, 1);
+            max-height: 88dvh; overflow-y: auto; visibility: hidden;
         }
-        .card-ex { font: 400 17px/1.7 var(--f-kr); color: #e6e8e9; }
-        .card-expl { font: 300 14px/1.6 var(--f-ed); font-style: italic; color: var(--on-ink-mute); margin-top: 9px; }
-
-        .card-hint {
-            position: relative;
-            margin-top: auto;
-            font: 400 10.5px var(--f-mono);
-            color: var(--on-ink-dim);
+        .fcx-sheet.open { transform: none; visibility: visible; }
+        .fcx-grip { width: 40px; height: 5px; border-radius: 99px; background: var(--line); margin: 0 auto 14px; }
+        .fcx-sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+        .fcx-sheet h2 { font: 700 20px var(--f-ed); }
+        .fcx-set { padding: 14px 0; border-top: 1px solid var(--line-soft); }
+        .fcx-set:first-of-type { border-top: 0; }
+        .fcx-set-label { font: 500 13px var(--f-ui); color: var(--ink-mute); margin-bottom: 10px; }
+        .fcx-segctl { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: var(--r-md); background: var(--line-soft); }
+        .fcx-segctl button { border: 0; background: none; cursor: pointer; padding: 9px 2px; white-space: nowrap; border-radius: 12px; font: 500 13.5px var(--f-ui); color: var(--ink-soft); }
+        .fcx-segctl button.on { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(23, 25, 26, .15); }
+        .fcx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .fcx-chips .lvl-filter-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 99px; cursor: pointer; background: var(--line-soft); border: 1.5px solid transparent; font: 500 13.5px var(--f-ui); color: var(--ink-mute); }
+        .fcx-chips .lvl-filter-btn i { width: 8px; height: 8px; border-radius: 50%; }
+        .fcx-chips .lvl-filter-btn.active { border-color: var(--ink); color: var(--ink); background: transparent; }
+        .fcx-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 400 14.5px var(--f-ui); }
+        .fcx-toggle { width: 48px; height: 28px; flex: none; border-radius: 99px; border: 0; cursor: pointer; position: relative; background: var(--line); transition: background .2s; }
+        .fcx-toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s; }
+        .fcx-toggle.on { background: var(--status-known); }
+        .fcx-toggle.on::after { transform: translateX(20px); }
+        .fcx-ghost { border: 0; cursor: pointer; padding: 9px 14px; border-radius: var(--r-md); background: var(--line-soft); color: var(--ink); font: 500 13.5px var(--f-ui); }
+        .fcx-ghost:hover { background: var(--line); }
+        .fcx-keys { font: 400 12.5px/2 var(--f-ui); color: var(--ink-mute); }
+        .fcx-keys kbd { font: 500 11.5px var(--f-ui); padding: 2px 7px; border-radius: 6px; background: var(--line-soft); color: var(--ink-soft); }
+        @media (min-width: 901px) {
+            .fcx { gap: 16px; min-height: calc(100dvh - 90px); }
+            .fcx-card { min-height: 420px; }
+            .fcx-face { padding: 22px 32px 30px; }
+            .fcx-sheet { left: auto; right: 24px; top: 24px; bottom: 24px; width: 380px; border-radius: 24px; transform: translateX(120%); max-height: none; }
+            .fcx-sheet .fcx-grip { display: none; }
         }
+        @media (hover: none) { .fcx-keys { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .fcx-card, .fcx-sheet, .fcx-veil { transition: none; } .fcx-eq i { animation: none; } }
 
         /* contrôles */
         .card-controls {
@@ -866,7 +791,8 @@
            ================================================================ */
         @media (max-width: 1100px) {
             .lesson-layout { grid-template-columns: minmax(0, 1fr); }
-            .exo-side { position: static; max-height: none; }
+            .lesson-side { position: static; max-height: none; }
+            .lesson-toc { display: none; }
             .cal-layout { grid-template-columns: minmax(0, 1fr); }
             .cal-editor { position: static; }
         }
@@ -874,15 +800,6 @@
         @media (max-width: 900px) {
             body.lesson-mode main { padding: 74px 18px 40px; }
 
-            .fc-stage { grid-template-columns: minmax(0, 1fr); }
-            .fc-rates { flex-direction: row; flex-wrap: wrap; }
-            .fc-rate { flex: 1 1 30%; padding: 12px; }
-            .fc-rate-sub { display: none; }
-            .fc-rate-nav { flex: 1 1 100%; }
-            .card-word { font-size: 56px; }
-            .card-face { padding: 24px; }
-            .card-face::after { font-size: 180px; right: -20px; bottom: -50px; }
-            .card-perspective, .card-inner { min-height: 340px; }
             .fc-btn.primary { margin-left: 0; }
 
             .test-q-word { font-size: 34px; }
@@ -900,7 +817,7 @@
            ================================================================ */
         .mew-fab {
             position: fixed; right: 22px; bottom: 22px; z-index: 60;
-            width: 52px; height: 52px; border: none; cursor: pointer;
+            width: 52px; height: 52px; border: none; cursor: pointer; border-radius: 18px;
             background: var(--ink-surface); color: var(--on-ink);
             font: 500 20px var(--f-kr); box-shadow: 0 6px 20px rgba(0,0,0,.18);
             transition: var(--transition);
@@ -911,8 +828,8 @@
         .mew-panel {
             position: fixed; right: 22px; bottom: 86px; z-index: 61;
             width: 400px; max-width: calc(100vw - 24px); height: 560px; max-height: calc(100vh - 120px);
-            background: var(--paper); border: 1px solid var(--line-strong);
-            box-shadow: 0 14px 40px rgba(0,0,0,.16);
+            background: var(--paper); border: 0; border-radius: var(--r-lg); overflow: hidden;
+            box-shadow: 0 18px 48px -12px rgba(23, 25, 26, .35);
             display: none; flex-direction: column;
         }
         .mew-panel.open { display: flex; }
@@ -922,13 +839,13 @@
         .mew-head-sub .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; background: var(--on-ink-dim); vertical-align: middle; }
         .mew-head-sub.online .dot { background: #7fbf8f; }
         .mew-head-btns { margin-left: auto; display: flex; gap: 4px; }
-        .mew-head-btn { background: transparent; border: 1px solid var(--ink-line); color: var(--on-ink-soft); height: 28px; padding: 0 8px; font: 400 11px var(--f-ui); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+        .mew-head-btn { background: transparent; border: 1px solid var(--ink-line); border-radius: 9px; color: var(--on-ink-soft); height: 28px; padding: 0 8px; font: 400 11px var(--f-ui); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
         .mew-head-btn:hover { color: var(--on-ink); border-color: var(--on-ink-mute); }
         .mew-head-btn svg { width: 14px; height: 14px; }
         .mew-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--paper-alt); }
-        .mew-msg { max-width: 88%; padding: 9px 12px; font: 400 13.5px/1.55 var(--f-ui); color: var(--ink); white-space: normal; word-wrap: break-word; }
-        .mew-msg.user { align-self: flex-end; background: var(--ink-surface); color: var(--on-ink); }
-        .mew-msg.mew { align-self: flex-start; background: var(--paper); border: 1px solid var(--line); }
+        .mew-msg { max-width: 88%; padding: 9px 13px; border-radius: 16px; font: 400 13.5px/1.55 var(--f-ui); color: var(--ink); white-space: normal; word-wrap: break-word; }
+        .mew-msg.user { align-self: flex-end; background: var(--ink-surface); color: var(--on-ink); border-bottom-right-radius: 5px; }
+        .mew-msg.mew { align-self: flex-start; background: var(--paper); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
         .mew-msg.system { align-self: center; max-width: 100%; background: transparent; color: var(--ink-mute); font-size: 11.5px; text-align: center; padding: 2px 6px; }
         .mew-msg.wait { align-self: flex-start; color: var(--ink-mute); font-style: italic; background: transparent; padding-left: 2px; }
         .mew-msg p { margin: 0 0 6px; } .mew-msg p:last-child { margin-bottom: 0; }
@@ -938,9 +855,9 @@
         .mew-msg :lang(ko), .mew-msg .kr { font-family: var(--f-kr); }
         .mew-foot { border-top: 1px solid var(--line); padding: 10px; display: flex; flex-direction: column; gap: 8px; background: var(--paper); }
         .mew-input-row { display: flex; gap: 8px; align-items: flex-end; }
-        .mew-input { flex: 1; resize: none; min-height: 38px; max-height: 120px; border: 1px solid var(--line); padding: 8px 10px; font: 400 13.5px/1.4 var(--f-ui); color: var(--ink); background: var(--paper); outline: none; }
+        .mew-input { flex: 1; resize: none; min-height: 38px; max-height: 120px; border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; font: 400 13.5px/1.4 var(--f-ui); color: var(--ink); background: var(--paper); outline: none; }
         .mew-input:focus { border-color: var(--ink); }
-        .mew-send { height: 38px; padding: 0 14px; border: none; background: var(--ink); color: var(--paper); font: 500 12px var(--f-ui); cursor: pointer; }
+        .mew-send { height: 38px; padding: 0 16px; border: none; border-radius: 14px; background: var(--ink); color: var(--paper); font: 500 12px var(--f-ui); cursor: pointer; }
         .mew-send:disabled { background: var(--ink-faint); cursor: default; }
         .mew-ctx { display: flex; align-items: center; gap: 6px; font: 400 11px var(--f-ui); color: var(--ink-mute); }
         .mew-ctx input { margin: 0; }
@@ -948,9 +865,33 @@
         .mew-login { display: flex; flex-direction: column; gap: 8px; }
         .mew-login p { font: 400 12px/1.5 var(--f-ui); color: var(--ink-soft); margin: 0; }
         .mew-error { font: 400 11.5px var(--f-ui); color: var(--status-todo); }
+
+        /* ================================================================
+           Arrondis des vues applicatives (déc. 2026)
+           ================================================================ */
+        .exo-gwa-block, .exo-side, .test-question-card, .cal-main, .cal-editor, .exo-render .exo-corr,
+        #lesson-frame {
+            border-radius: var(--r-lg); overflow: hidden; border-color: transparent;
+            background: var(--paper); box-shadow: var(--elev);
+        }
+        .exo-cards { border: 0; }
+        .exo-card-num { border-radius: 9px; }
+        .test-input, .test-submit-btn, .test-next-btn, .test-feedback, .cal-nav-btn, .cal-today-btn,
+        .cal-textarea, .fc-btn, .lesson-viewer-bar > a:first-child { border-radius: var(--r-md); }
+        .test-wrong-item { border-radius: var(--r-sm); }
+        .cal-cell { border-radius: 10px; }
+        .exo-tab { border-radius: 10px 10px 0 0; }
+        .fc-end { padding: 34px; text-align: center; }
+
+        /* mobile : le bouton du chat monte dans la barre du haut (le bas = zone du pouce) */
+        @media (max-width: 900px) {
+            .mew-fab { top: 8px; bottom: auto; right: 12px; width: 38px; height: 38px; z-index: 110; border-radius: 12px; font-size: 17px; background: var(--ink-line); box-shadow: none; }
+            .mew-fab:hover { transform: none; }
+            .mew-fab .mew-fab-dot { top: 4px; right: 4px; }
+            .mew-panel { top: 62px; bottom: 12px; right: 12px; height: auto; max-height: none; z-index: 120; }
+        }
         @media (max-width: 640px) {
-            .mew-panel { right: 0; bottom: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border: none; }
-            .mew-fab { right: 14px; bottom: 14px; }
+            .mew-panel { top: 0; right: 0; bottom: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; z-index: 220; }
         }
     </style>
 </head>
@@ -1091,7 +1032,7 @@
     <script>
         // Empreinte de static/lesson.css (charte injectée dans l'iframe de leçon).
         // Maintenue par stamp-css.sh — ne pas éditer à la main.
-        const LESSON_CSS_V = 'b8d6892e';
+        const LESSON_CSS_V = 'd8671728';
 
         // ================================================================
         // DATA (inlined from manifest.json — auto-updated by LLM)
@@ -1151,13 +1092,13 @@
             if (bookId && bookId[0] === 'W') {
                 const w = weekById(bookId.slice(1));
                 if (w) {
-                    const res = await fetch(`content/weekly/${w.file}`);
+                    const res = await fetch(`content/weekly/${w.file}`, { cache: 'no-cache' });
                     const words = parseFlatVocabCSV(await res.text());
                     bookCache[bookId] = { id: bookId, name: weekLabel(w), chapters: { 1: words }, total: words.length, isWeek: true, week: w };
                     return bookCache[bookId];
                 }
             }
-            const res = await fetch(`content/vocab/Vocab ${bookId}.csv`);
+            const res = await fetch(`content/vocab/Vocab ${bookId}.csv`, { cache: 'no-cache' });
             const text = await res.text();
             bookCache[bookId] = parseVocabCSV(text, bookId);
             return bookCache[bookId];
@@ -2037,18 +1978,24 @@
 
             document.getElementById('content').innerHTML = `
         <div class="lesson-viewer-bar">
-            <a href="#lessons">← Retour aux lessons</a>
-            <span class="crumb">/ Level ${level} / ${name}</span>
+            <a href="#lessons">← Leçons</a>
+            <span class="crumb">${escapeHtml(level)} · ${escapeHtml(name.replace(/^\S+\s*/, ''))}</span>
             <button class="dl-btn" onclick="downloadLesson('${level}', '${encodeURIComponent(decodedFile)}')">
                 <i data-lucide="download" class="icon-xs"></i> Télécharger
             </button>
         </div>
-        <div class="lesson-layout${hasExos ? '' : ' no-exos'}">
+        <div class="lesson-layout">
             <iframe id="lesson-frame" src="${src}" title="${name}" scrolling="no"></iframe>
-            ${hasExos ? `<aside class="exo-side">
-                <div class="exo-side-head"><i data-lucide="dumbbell" class="icon-sm"></i> Exercices — ${gwa}과</div>
-                ${exoLinksList(level, gwa)}
-            </aside>` : ''}
+            <div class="lesson-side">
+                <nav class="lesson-toc" id="lesson-toc" aria-label="Sommaire de la leçon" hidden>
+                    <div class="lesson-toc-head">Sommaire</div>
+                    <ol id="lesson-toc-list"></ol>
+                </nav>
+                ${hasExos ? `<aside class="exo-side">
+                    <div class="exo-side-head"><i data-lucide="dumbbell" class="icon-sm"></i> Exercices · ${gwa}과</div>
+                    ${exoLinksList(level, gwa)}
+                </aside>` : ''}
+            </div>
         </div>
     `;
             lucide.createIcons();
@@ -2065,15 +2012,20 @@
             const widen = () => {
                 try {
                     const doc = frame.contentDocument || frame.contentWindow.document;
-                    if (doc.getElementById('mew-charte')) return;
+                    if (doc.getElementById('mew-charte')) { frame.classList.add('ready'); return; }
                     const link = doc.createElement('link');
                     link.id = 'mew-charte';
                     link.rel = 'stylesheet';
                     // URL résolue depuis le document parent : robuste au sous-chemin
                     // (GitHub Pages sert sous /dashboard-mew/) et au niveau de l'iframe.
                     link.href = new URL(`static/lesson.css?v=${LESSON_CSS_V}`, location.href).href;
+                    // L'iframe reste invisible tant que la charte n'est pas
+                    // appliquée : sinon on voit l'ancien design une fraction de seconde.
+                    const show = () => { resize(); frame.classList.add('ready'); };
+                    link.onload = link.onerror = show;
+                    setTimeout(show, 1500);
                     doc.head.appendChild(link);
-                } catch (e) { /* cross-origin */ }
+                } catch (e) { frame.classList.add('ready'); }
             };
             const resize = () => {
                 try {
@@ -2087,9 +2039,40 @@
                     if (h > 0) frame.style.height = h + 'px';
                 } catch (e) { /* cross-origin : on garde le fallback */ }
             };
+            // Sommaire : une entrée par section (h2) du document ; la section
+            // en cours de lecture est surlignée au défilement.
+            const buildToc = () => {
+                try {
+                    const doc = frame.contentDocument;
+                    const heads = [...doc.querySelectorAll('h2')];
+                    const list = document.getElementById('lesson-toc-list');
+                    if (!list || heads.length < 2) return;
+                    list.innerHTML = heads.map((h, i) => {
+                        const t = h.textContent.trim().replace(/^[IVXLC]+\.\s*/, '');
+                        return `<li><button data-i="${i}">${escapeHtml(t)}</button></li>`;
+                    }).join('');
+                    document.getElementById('lesson-toc').hidden = false;
+                    list.querySelectorAll('button').forEach(b => b.onclick = () => {
+                        const top = frame.getBoundingClientRect().top + window.scrollY + heads[+b.dataset.i].offsetTop - 16;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                    });
+                    const mark = () => {
+                        if (!document.getElementById('lesson-toc-list')) { window.removeEventListener('scroll', mark); return; }
+                        const y = -frame.getBoundingClientRect().top + 120;
+                        let cur = 0;
+                        heads.forEach((h, i) => { if (h.offsetTop <= y) cur = i; });
+                        list.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === cur));
+                    };
+                    if (window._lessonTocScroll) window.removeEventListener('scroll', window._lessonTocScroll);
+                    window._lessonTocScroll = mark;
+                    window.addEventListener('scroll', mark, { passive: true });
+                    mark();
+                } catch (e) { /* cross-origin */ }
+            };
             frame.addEventListener('load', () => {
                 widen();
                 resize();
+                buildToc();
                 // Re-mesure après chargement des polices web / images.
                 setTimeout(resize, 250);
                 setTimeout(resize, 800);
@@ -2414,6 +2397,7 @@
                 correct: 0, wrong: 0,
                 flipped: false,
                 marks: [],          // note donnée par carte sur la session (barre de segments)
+                started: false,     // chrono + son seulement après « Commencer » (ou un 1er toucher)
             };
             _fc.words = shuffle(fcFilteredWords());
 
@@ -2434,101 +2418,95 @@
             // divergence entre le rendu initial et les re-rendus.
             const renderCard = fcRenderCard;
 
+            const fcTitle = `${book.isWeek ? book.name : `${bookId} · ${chapter}과`}${week ? ` · ${fcUnitLabel(bookId, false)} ${week}` : ''}`;
+            const svgChev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+            const svgSet = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
+            const lvlChip = (lvl, color, label) => `<button class="lvl-filter-btn active" data-lvl="${lvl}" onclick="fcToggleLevelFilter('${lvl}')"><i style="background:${color}"></i>${label}</button>`;
             document.getElementById('content').innerHTML = `
-        <div class="fc-wrap">
-            <div class="fc-hero">
-                <h1>Flashcards — ${book.isWeek ? book.name : `${bookId} ${chapter}과`}${week ? ` · ${fcUnitLabel(bookId, false)} ${week}` : ''}</h1>
-                <p id="fc-subtitle">${rawWords.length} mots${week ? ` (mots ${weekStartIdx + 1}–${weekStartIdx + rawWords.length})` : ''} · Cliquez sur la carte pour révéler la réponse</p>
-            </div>
-            <div class="fc-mode-bar">
-                <button class="fc-mode-btn ${_fc.mode === 'alternate' ? 'active' : ''}" onclick="fcSetMode('alternate')">Alterné</button>
-                <button class="fc-mode-btn ${_fc.mode === 'kr' ? 'active' : ''}" onclick="fcSetMode('kr')">한글 → FR</button>
-                <button class="fc-mode-btn ${_fc.mode === 'fr' ? 'active' : ''}" onclick="fcSetMode('fr')">FR → 한글</button>
-                <button class="fc-mode-btn" onclick="fcShuffle()">Mélanger</button>
-            </div>
-            <div class="level-filter-bar fc-level-filter-bar">
-                <span class="filter-label">Entraîner sur :</span>
-                <button class="lvl-filter-btn active" data-lvl="green" onclick="fcToggleLevelFilter('green')">🟢 Maîtrisés</button>
-                <button class="lvl-filter-btn active" data-lvl="orange" onclick="fcToggleLevelFilter('orange')">🟠 À réviser</button>
-                <button class="lvl-filter-btn active" data-lvl="red" onclick="fcToggleLevelFilter('red')">🔴 À apprendre</button>
-                <button class="lvl-filter-btn active" data-lvl="none" onclick="fcToggleLevelFilter('none')">⚫ Non évalués</button>
-            </div>
+        <div class="fcx" id="fcx">
+            <header class="fcx-top">
+                <a class="fcx-icon" href="#flashcard/${bookId}" aria-label="Retour aux chapitres">${svgChev}</a>
+                <div class="fcx-where">
+                    <div class="fcx-title">${escapeHtml(fcTitle)}</div>
+                    <div class="fcx-sub" id="fc-subtitle"></div>
+                </div>
+                <button class="fcx-icon" id="fc-audio-btn" onclick="fcAudioToggle()" aria-label="Son"></button>
+                <button class="fcx-icon" onclick="fcSheet(true)" aria-label="Réglages">${svgSet}</button>
+            </header>
+            <div class="fcx-segs" id="fc-segments" aria-hidden="true"></div>
             <div id="fc-empty-state" class="empty-state" style="display:none">
-                Aucun mot ne correspond aux niveaux sélectionnés pour ce chapitre.
+                Aucune carte ne correspond aux niveaux choisis.
+                <div><button class="fcx-ghost" onclick="fcSheet(true)">Changer les niveaux</button></div>
             </div>
-            <div class="fc-progress-row">
-                <span class="fc-counter" id="fc-counter">1 / ${rawWords.length}</span>
-                <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-fill" style="width:${(1 / rawWords.length) * 100}%"></div></div>
-            </div>
-            <div class="fc-score-row">
-                <span class="fc-score-ok" id="fc-score-ok">0 ok</span>
-                <span class="fc-score-ko" id="fc-score-ko">0 ko</span>
-                <div class="fc-timer" id="fc-timer" title="Chrono par carte · P = pause · S = son">
-                    <span class="fc-timer-time" id="fc-timer-time"></span>
-                    <div class="fc-timer-bar"><div class="fc-timer-fill" id="fc-timer-fill"></div></div>
-                    <button class="fc-timer-btn" id="fc-timer-pause" onclick="fcTimerToggle()" aria-label="Pause"><i data-lucide="pause"></i></button>
-                    <button class="fc-timer-btn fc-audio-btn" id="fc-audio-btn" onclick="fcAudioToggle()" title="Audio du mot en boucle · S"><i data-lucide="volume-2"></i></button>
-                    <select class="fc-timer-select" id="fc-timer-select" onchange="fcTimerSetDuration(this.value)" aria-label="Durée du chrono">
-                        ${FC_TIMER_CHOICES.map(s => `<option value="${s}" ${s === fcTimerDuration() ? 'selected' : ''}>${s ? s + ' s' : 'Sans chrono'}</option>`).join('')}
-                    </select>
-                </div>
-            </div>
-            <div class="fc-stage">
-                <div class="card-perspective" onclick="fcFlip()">
-                    <div class="card-inner" id="fc-card-inner">
-                        <div class="card-face card-front">
-                            <div class="fc-card-timer"><div class="fc-card-timer-fill"></div></div>
-                            <div class="card-meta">
-                                <span id="fc-front-pos"></span>
-                                <span class="card-lang-badge" id="fc-front-lang">한글</span>
-                            </div>
-                            <div class="card-word" id="fc-front-word"></div>
-                            <div class="card-sub" id="fc-front-sub"></div>
-                            <div class="card-hint">espace = retourner · 1 / 2 / 3 = noter · P = pause · S = son</div>
-                        </div>
-                        <div class="card-face card-back">
-                            <div class="fc-card-timer"><div class="fc-card-timer-fill"></div></div>
-                            <div class="card-meta">
-                                <span id="fc-back-pos"></span>
-                                <span class="card-lang-badge" id="fc-back-lang">Français</span>
-                            </div>
-                            <div class="card-word" id="fc-back-word"></div>
-                            <div class="card-sub" id="fc-back-sub"></div>
-                            <div class="card-hint">espace = retourner · 1 / 2 / 3 = noter · P = pause · S = son</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="fc-rates">
-                    <button class="fc-rate fc-rate-red fc-lvl-btn" data-lvl="red" onclick="fcMark('red')">
-                        <span class="fc-rate-label">1 · à apprendre</span>
-                        <span class="fc-rate-sub">à revoir en priorité</span>
-                    </button>
-                    <button class="fc-rate fc-rate-orange fc-lvl-btn" data-lvl="orange" onclick="fcMark('orange')">
-                        <span class="fc-rate-label">2 · à réviser</span>
-                        <span class="fc-rate-sub">encore fragile</span>
-                    </button>
-                    <button class="fc-rate fc-rate-green fc-lvl-btn" data-lvl="green" onclick="fcMark('green')">
-                        <span class="fc-rate-label">3 · connu</span>
-                        <span class="fc-rate-sub">acquis</span>
-                    </button>
-                    <div class="fc-rate-nav">
-                        <button class="fc-btn" id="fc-btn-prev" onclick="fcNav(-1)" disabled>← Précédent</button>
-                        <button class="fc-btn primary" id="fc-btn-next" onclick="fcNav(1)">Passer →</button>
+            <div class="fcx-stage fc-play">
+                <div class="fcx-card" id="fc-card-inner" onclick="fcFlip()" role="button" tabindex="0" aria-label="Retourner la carte">
+                    <div class="fcx-face fcx-front" id="fc-front"></div>
+                    <div class="fcx-face fcx-back" id="fc-back"></div>
+                    <div class="fcx-start" id="fc-start" onclick="event.stopPropagation(); fcBegin()">
+                        <button class="fcx-start-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Commencer</button>
+                        <p id="fc-start-info"></p>
                     </div>
                 </div>
             </div>
-            <div class="fc-segments" id="fc-segments"></div>
+            <section class="fcx-actions fc-play">
+                <div class="fcx-rates">
+                    <button class="fcx-rate red fc-lvl-btn" data-lvl="red" onclick="fcMark('red')">À apprendre<small>je ne savais pas</small></button>
+                    <button class="fcx-rate orange fc-lvl-btn" data-lvl="orange" onclick="fcMark('orange')">À réviser<small>hésitation</small></button>
+                    <button class="fcx-rate green fc-lvl-btn" data-lvl="green" onclick="fcMark('green')">Connu<small>acquis</small></button>
+                </div>
+                <div class="fcx-nav">
+                    <button id="fc-btn-prev" onclick="fcNav(-1)" disabled>← Précédente</button>
+                    <button id="fc-btn-next" onclick="fcNav(1)">Passer →</button>
+                </div>
+            </section>
             <div id="fc-end-screen" style="display:none" class="fc-end">
-                <h2>Série terminée !</h2>
+                <h2>Série terminée</h2>
                 <div class="score-big" id="fc-end-score"></div>
                 <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
                     <button class="fc-btn primary" onclick="fcRestart()">Recommencer</button>
-                    <a href="#test/${bookId}/${chapter}" class="practice-btn test-btn" style="padding:9px 18px;">Passer au Test</a>
+                    <a href="#test/${bookId}/${chapter}" class="practice-btn test-btn" style="padding:9px 18px;">Passer au test</a>
                 </div>
             </div>
-        </div>`;
-            lucide.createIcons();
-            renderCard();
+        </div>
+        <div class="fcx-veil" id="fcx-veil" onclick="fcSheet(false)"></div>
+        <aside class="fcx-sheet" id="fcx-sheet" aria-label="Réglages des cartes">
+            <div class="fcx-grip"></div>
+            <div class="fcx-sheet-head"><h2>Réglages</h2><button class="fcx-icon" onclick="fcSheet(false)" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="fcx-set">
+                <div class="fcx-set-label">Sens des cartes</div>
+                <div class="fcx-segctl" id="fc-mode-ctl">
+                    <button data-v="alternate" onclick="fcSetMode('alternate')">Alterné</button>
+                    <button data-v="kr" onclick="fcSetMode('kr')">한글 → FR</button>
+                    <button data-v="fr" onclick="fcSetMode('fr')">FR → 한글</button>
+                </div>
+            </div>
+            <div class="fcx-set">
+                <div class="fcx-set-label">Cartes à travailler</div>
+                <div class="fcx-chips fc-level-filter-bar">
+                    ${lvlChip('red', 'var(--status-todo)', 'À apprendre')}
+                    ${lvlChip('orange', 'var(--status-learning)', 'À réviser')}
+                    ${lvlChip('green', 'var(--status-known)', 'Connues')}
+                    ${lvlChip('none', 'var(--ink-faint)', 'Jamais notées')}
+                </div>
+            </div>
+            <div class="fcx-set">
+                <div class="fcx-set-label">Temps par carte</div>
+                <div class="fcx-segctl" id="fc-dur-ctl">
+                    ${FC_TIMER_CHOICES.map(v => `<button data-v="${v}" onclick="fcTimerSetDuration(${v})">${v ? v + ' s' : 'Sans'}</button>`).join('')}
+                </div>
+            </div>
+            <div class="fcx-set fcx-row"><span>Son : mot ×3, puis la phrase</span><button class="fcx-toggle" id="fc-sound-tg" onclick="fcAudioToggle()" aria-label="Son"></button></div>
+            <div class="fcx-set fcx-row"><span>Ordre des cartes</span><button class="fcx-ghost" onclick="fcShuffle(); fcSheet(false)">Mélanger</button></div>
+            <div class="fcx-set fcx-keys">
+                Clavier : <kbd>Espace</kbd> retourner · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> noter · <kbd>←</kbd> <kbd>→</kbd> naviguer · <kbd>P</kbd> pause · <kbd>S</kbd> son
+            </div>
+        </aside>`;
+            fcSyncControls();
+            fcSwipe(document.getElementById('fc-card-inner'));
+            // Déjà touché le site pendant cette visite : le son est autorisé, on démarre.
+            // Arrivée directe (lien d'un mail…) : « Commencer » sert de 1er toucher.
+            if (navigator.userActivation?.hasBeenActive) fcBegin();
+            else renderCard();
         }
 
         // Direction affichée pour la carte courante (한글 devant ou Français devant).
@@ -2537,59 +2515,88 @@
             if (_fc.mode === 'fr') return 'fr';
             return _fc.idx % 2 === 0 ? 'kr' : 'fr';
         }
-        // Sous-contenu d'une face selon sa langue :
-        //  · 한글  → phrase d'exemple coréenne
-        //  · Français → phrase traduite + explication
-        function fcFaceSub(w, lang) {
-            if (lang === 'kr') {
-                return w.example ? `<div class="card-ex">${escapeHtml(w.example)}</div>` : '';
+        // Contenu d'une face. 한글 : mot + phrase coréenne ; français : traduction,
+        // phrase traduite, explication. Le chrono (anneau) est sur les deux faces.
+        function fcFace(w, lang, front) {
+            const kr = lang === 'kr';
+            const text = (kr ? w.hangul : w.french) || '';
+            const long = text.length > (kr ? 9 : 22);
+            let sub = '';
+            if (kr) { if (w.example) sub = `<p class="fcx-ex" lang="ko">${escapeHtml(w.example)}</p>`; }
+            else {
+                if (w.translated) sub += `<p class="fcx-ex">${escapeHtml(w.translated)}</p>`;
+                if (w.explanation) sub += `<p class="fcx-expl">${escapeHtml(w.explanation)}</p>`;
             }
-            let html = '';
-            if (w.translated) html += `<div class="card-ex">${escapeHtml(w.translated)}</div>`;
-            if (w.explanation) html += `<div class="card-expl">${escapeHtml(w.explanation)}</div>`;
-            return html;
-        }
-        // Rendu complet de la carte courante depuis l'état _fc (source unique).
-        // Pose le mot ET son palier de taille. Le 한글 est compact (2-5 blocs),
-        // le français peut faire 30+ caractères : sans paliers, la carte déborde.
-        function fcSetWord(id, text) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.textContent = text;
-            const n = (text || '').length;
-            const cls = n <= 6 ? '' : n <= 12 ? 'len-s' : n <= 20 ? 'len-m' : n <= 32 ? 'len-l' : 'len-xl';
-            el.className = 'card-word' + (cls ? ' ' + cls : '');
+            const secs = fcTimerDuration();
+            const timer = secs ? `<button class="fcx-timer" onclick="event.stopPropagation(); fcTimerToggle()" aria-label="Pause du chrono">
+                    <svg class="ring" viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19" fill="none" stroke-width="3.5"/><circle class="val" cx="22" cy="22" r="19" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg>
+                    <b>${secs}</b><svg class="pz" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>` : '';
+            const hint = front && _fc.idx === 0 && _fc.started ? '<div class="fcx-hint">Touchez la carte pour la retourner</div>' : '';
+            return `<div class="fcx-face-top">
+                    <span class="fcx-lang">${kr ? '한국어' : 'Français'}</span>
+                    <span class="fcx-tools"><span class="fcx-eq" aria-hidden="true"><i></i><i></i><i></i></span>${timer}</span>
+                </div>
+                <div class="fcx-body">
+                    <div class="fcx-word${kr ? '' : ' fr'}${long ? ' l' : ''}" lang="${kr ? 'ko' : 'fr'}">${escapeHtml(text)}</div>
+                    ${sub}
+                </div>${hint}`;
         }
 
+        // Rendu complet de la carte courante depuis l'état _fc (source unique).
         function fcRenderCard() {
             const w = _fc.words[_fc.idx];
             if (!w) return;
             const total = _fc.words.length;
-            const dir = fcDir();
-            const frontLang = dir === 'kr' ? 'kr' : 'fr';
-            const backLang = dir === 'kr' ? 'fr' : 'kr';
-            document.getElementById('fc-card-inner').className = 'card-inner' + (_fc.flipped ? ' flipped' : '');
-            document.getElementById('fc-front-lang').textContent = frontLang === 'kr' ? '한글' : 'Français';
-            fcSetWord('fc-front-word', frontLang === 'kr' ? w.hangul : w.french);
-            document.getElementById('fc-front-sub').innerHTML = fcFaceSub(w, frontLang);
-            document.getElementById('fc-back-lang').textContent = backLang === 'kr' ? '한글' : 'Français';
-            fcSetWord('fc-back-word', backLang === 'kr' ? w.hangul : w.french);
-            document.getElementById('fc-back-sub').innerHTML = fcFaceSub(w, backLang);
-            document.getElementById('fc-counter').textContent = `${_fc.idx + 1} / ${total}`;
-            document.getElementById('fc-fill').style.width = `${((_fc.idx + 1) / total) * 100}%`;
-            document.getElementById('fc-score-ok').textContent = `${_fc.correct} ok`;
-            document.getElementById('fc-score-ko').textContent = `${_fc.wrong} ko`;
+            const frontLang = fcDir() === 'kr' ? 'kr' : 'fr';
+            document.getElementById('fc-card-inner').className = 'fcx-card' + (_fc.flipped ? ' flipped' : '');
+            document.getElementById('fc-front').innerHTML = fcFace(w, frontLang, true);
+            document.getElementById('fc-back').innerHTML = fcFace(w, frontLang === 'kr' ? 'fr' : 'kr', false);
+            document.getElementById('fc-subtitle').textContent = `Carte ${_fc.idx + 1} sur ${total}`;
+            const info = document.getElementById('fc-start-info');
+            if (info) info.textContent = `${total} carte${total > 1 ? 's' : ''} · ${fcTimerDuration() ? fcTimerDuration() + ' s par carte' : 'sans chrono'} · son ${fcAudioOn() ? 'activé' : 'coupé'}`;
             document.getElementById('fc-btn-prev').disabled = _fc.idx === 0;
             document.getElementById('fc-btn-next').textContent = _fc.idx === total - 1 ? 'Terminer' : 'Passer →';
-            const posLabel = `carte ${_fc.idx + 1} / ${total}${_fc.chapter ? ` · ${_fc.chapter}과` : ''}`;
-            const fp = document.getElementById('fc-front-pos'); if (fp) fp.textContent = posLabel;
-            const bp = document.getElementById('fc-back-pos'); if (bp) bp.textContent = posLabel;
             const rem = document.getElementById('fc-remaining');
             if (rem) rem.textContent = _fc.words.filter((_, i) => !_fc.marks[i]).length;
             fcRenderSegments();
             fcUpdateLevelButtons();
+            if (!_fc.started) { fcAudioRenderBtn(); return; }
             fcTimerStart();  // chaque arrivée sur une carte relance le chrono
             fcAudioStart();  // et la séquence audio de la carte
+        }
+        // « Commencer » (ou arrivée après un 1er toucher) : chrono + son démarrent.
+        window.fcBegin = function () {
+            if (!document.getElementById('fcx')) return;
+            _fc.started = true;
+            document.getElementById('fc-start')?.remove();
+            fcRenderCard();
+        };
+        // Panneau de réglages
+        window.fcSheet = function (open) {
+            document.getElementById('fcx-sheet')?.classList.toggle('open', open);
+            document.getElementById('fcx-veil')?.classList.toggle('open', open);
+            if (open) document.querySelector('#fcx-sheet .fcx-icon')?.focus();
+        };
+        // État des contrôles du panneau (sens, durée, son) depuis _fc / localStorage.
+        function fcSyncControls() {
+            document.querySelectorAll('#fc-mode-ctl button').forEach(b => b.classList.toggle('on', b.dataset.v === _fc.mode));
+            document.querySelectorAll('#fc-dur-ctl button').forEach(b => b.classList.toggle('on', +b.dataset.v === fcTimerDuration()));
+            document.getElementById('fc-sound-tg')?.classList.toggle('on', fcAudioOn());
+        }
+        // Glisser la carte : gauche = suivante, droite = précédente.
+        function fcSwipe(el) {
+            if (!el) return;
+            let x0 = null, y0 = null;
+            el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+            el.addEventListener('touchend', e => {
+                if (x0 === null) return;
+                const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+                x0 = null;
+                if (!_fc.started || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+                el.dataset.swiped = '1';  // le clic qui suit le glisser ne retourne pas la carte
+                setTimeout(() => delete el.dataset.swiped, 400);
+                fcNav(dx < 0 ? 1 : -1);
+            });
         }
 
         // ── Chrono par carte ──
@@ -2610,46 +2617,32 @@
         function fcTimerLeft() {
             return _fcTimer.paused ? _fcTimer.remaining : Math.max(0, _fcTimer.endAt - Date.now());
         }
-        function fcTimerSetPauseIcon() {
-            const btn = document.getElementById('fc-timer-pause');
-            if (!btn) return;
-            btn.innerHTML = `<i data-lucide="${_fcTimer.paused ? 'play' : 'pause'}"></i>`;
-            btn.setAttribute('aria-label', _fcTimer.paused ? 'Reprendre' : 'Pause');
-            lucide.createIcons();
-        }
+        function fcTimerSetPauseIcon() {}  // l'anneau montre lui-même l'état (▶ en pause)
         function fcTimerStart() {
             fcTimerStop();
-            const box = document.getElementById('fc-timer');
-            if (!box) return;
+            if (!document.getElementById('fcx')) return;
             const secs = fcTimerDuration();
             _fcTimer.paused = false;
-            box.className = 'fc-timer' + (secs ? '' : ' off');
-            document.querySelectorAll('.fc-card-timer').forEach(el => el.className = 'fc-card-timer' + (secs ? '' : ' off'));
             if (!secs) return;
             _fcTimer.total = secs * 1000;
             _fcTimer.remaining = _fcTimer.total;
             _fcTimer.endAt = Date.now() + _fcTimer.total;
-            _fcTimer.paused = false;
-            fcTimerSetPauseIcon();
             fcTimerTick();
             _fcTimer.interval = setInterval(fcTimerTick, 200);
         }
         function fcTimerTick() {
-            const box = document.getElementById('fc-timer');
-            if (!box) { fcTimerStop(); return; }  // page quittée
+            if (!document.getElementById('fcx')) { fcTimerStop(); return; }  // page quittée
             const left = fcTimerLeft();
-            const s = Math.ceil(left / 1000);
-            document.getElementById('fc-timer-time').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-            const pct = `${(left / _fcTimer.total) * 100}%`;
-            document.getElementById('fc-timer-fill').style.width = pct;
-            document.querySelectorAll('.fc-card-timer-fill').forEach(f => f.style.width = pct);
-            [box, ...document.querySelectorAll('.fc-card-timer')].forEach(el => {
-                el.classList.remove('off');
-                el.classList.toggle('paused', _fcTimer.paused);
-                el.classList.toggle('warn', left > 0 && left <= 10000);
-                el.classList.toggle('up', left === 0);
+            const off = 119.4 * (1 - left / _fcTimer.total);
+            document.querySelectorAll('.fcx-timer').forEach(t => {
+                t.querySelector('b').textContent = Math.ceil(left / 1000);
+                t.querySelector('.val').style.strokeDashoffset = off;
+                t.classList.toggle('paused', _fcTimer.paused);
+                t.classList.toggle('warn', left > 0 && left <= 10000);
+                t.classList.toggle('up', left === 0);
+                t.setAttribute('aria-label', _fcTimer.paused ? 'Reprendre le chrono' : 'Pause du chrono');
             });
-            if (left === 0) { fcTimerStop(); setTimeout(() => { if (document.getElementById('fc-timer')) fcNav(1); }, 600); }  // temps écoulé : carte suivante (sans note)
+            if (left === 0) { fcTimerStop(); setTimeout(() => { if (document.getElementById('fcx')) fcNav(1); }, 600); }  // temps écoulé : carte suivante (sans note)
         }
         window.fcTimerToggle = function () {
             if (!_fcTimer.interval && !_fcTimer.paused) return;  // fini ou désactivé
@@ -2666,8 +2659,8 @@
         };
         window.fcTimerSetDuration = function (v) {
             localStorage.setItem('mew_fc_timer', String(parseInt(v, 10)));
-            fcTimerStart();
-            document.getElementById('fc-timer-select')?.blur();  // rend la main aux raccourcis clavier
+            fcSyncControls();
+            fcRenderCard();  // nouvel anneau + chrono relancé
         };
 
         // ── Audio de la carte en boucle ──
@@ -2679,7 +2672,7 @@
         // pour une carte 한글 → FR, au retournement pour FR → 한글) ; retourner la carte
         // ne la relance pas. Coupée quand le chrono est en pause, reprise au clip en cours.
         const FC_AUDIO_GAP = 1500;       // ms de silence entre deux clips
-        const FC_AUDIO_WORD_REPS = 2;    // répétitions du couple mot KR → traduction
+        const FC_AUDIO_WORD_REPS = 3;    // répétitions du couple mot KR → traduction
         let _fcAudio = { el: null, timer: null, token: 0, list: [], pos: 0, cardKey: null, running: false };
         function fcAudioOn() { return localStorage.getItem('mew_fc_audio') !== '0'; }
         async function fcAudioKey(prefix, text) {
@@ -2700,16 +2693,18 @@
             _fcAudio.running = false;
             clearTimeout(_fcAudio.timer);
             if (_fcAudio.el) { _fcAudio.el.onended = _fcAudio.el.onerror = null; _fcAudio.el.pause(); _fcAudio.el = null; }
-            document.getElementById('fc-audio-btn')?.classList.remove('playing');
+            fcAudioUi(false);
         }
+        function fcAudioUi(playing) { document.getElementById('fcx')?.classList.toggle('is-playing', playing); }
         // Arrêt complet (changement de carte / de page, fin de série).
         function fcAudioStop() { fcAudioHalt(); _fcAudio.cardKey = null; _fcAudio.list = []; _fcAudio.pos = 0; }
         function fcAudioRenderBtn() {
             const btn = document.getElementById('fc-audio-btn');
             if (!btn) return;
-            btn.classList.toggle('muted', !fcAudioOn());
-            btn.innerHTML = `<i data-lucide="${fcAudioOn() ? 'volume-2' : 'volume-x'}"></i>`;
-            lucide.createIcons();
+            const on = fcAudioOn();
+            btn.classList.toggle('muted', !on);
+            btn.setAttribute('aria-label', on ? 'Couper le son' : 'Activer le son');
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/>${on ? '<path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/>' : '<path d="M22 9l-6 6M16 9l6 6"/>'}</svg>`;
         }
         function fcAudioPlayAt(token, misses) {
             if (token !== _fcAudio.token || !document.getElementById('fc-card-inner')) return;
@@ -2720,11 +2715,12 @@
             const next = (miss) => {
                 if (token !== _fcAudio.token) return;
                 _fcAudio.pos = (_fcAudio.pos + 1) % list.length;
+                fcAudioUi(false);
                 _fcAudio.timer = setTimeout(() => fcAudioPlayAt(token, miss ? misses + 1 : 0), miss ? 0 : FC_AUDIO_GAP);
             };
             el.onended = () => next(false);
             el.onerror = () => next(true);  // clip pas encore généré : on saute
-            el.play().then(() => document.getElementById('fc-audio-btn')?.classList.add('playing'))
+            el.play().then(() => fcAudioUi(true))
                 .catch(err => { if (err.name === 'NotAllowedError') fcAudioHalt(); });  // son bloqué avant 1re interaction
         }
         // (Re)prend la lecture de la carte courante. Nouvelle carte → séquence depuis
@@ -2735,7 +2731,7 @@
             const w = _fc.words?.[_fc.idx];
             const cardKey = w ? `${_fc.idx}|${w.hangul}` : null;
             if (cardKey !== _fcAudio.cardKey) fcAudioStop();
-            if (!w || !fcAudioOn() || _fcTimer.paused) { fcAudioHalt(); return; }
+            if (!w || !_fc.started || !fcAudioOn() || _fcTimer.paused) { fcAudioHalt(); return; }
             if (_fcAudio.running) return;  // déjà en cours sur cette carte : on ne relance pas
             // 1er démarrage seulement quand le 한글 est visible ; une fois lancée sur
             // cette carte, la séquence continue même si on la retourne côté FR.
@@ -2754,12 +2750,13 @@
         }
         window.fcAudioToggle = function () {
             localStorage.setItem('mew_fc_audio', fcAudioOn() ? '0' : '1');
+            fcSyncControls();
             fcAudioStart();
         };
         // Les navigateurs bloquent le son avant toute interaction : à la première
         // touche / au premier clic, on relance la carte courante.
         ['keydown', 'pointerdown'].forEach(evt => document.addEventListener(evt, () => {
-            if (document.getElementById('fc-card-inner') && fcAudioOn()) { _fcAudio.running = false; fcAudioStart(); }
+            if (document.getElementById('fc-card-inner') && _fc.started && fcAudioOn()) { _fcAudio.running = false; fcAudioStart(); }
         }, { once: true, capture: true }));
 
         // Barre de segments : un segment par carte de la session, coloré par la
@@ -2769,12 +2766,20 @@
             if (!el) return;
             el.innerHTML = _fc.words.map((_, i) => {
                 const m = _fc.marks[i];
-                const cls = i === _fc.idx ? 'now' : (m || 'todo');
-                return `<span class="fc-seg fc-seg-${cls}"></span>`;
+                const cls = m || (i === _fc.idx ? 'now' : '');
+                return `<span class="fcx-seg ${cls}"></span>`;
             }).join('');
         }
 
-        window.fcFlip = function () { _fc.flipped = !_fc.flipped; document.getElementById('fc-card-inner').classList.toggle('flipped', _fc.flipped); fcAudioStart(); };
+        window.fcFlip = function () {
+            const card = document.getElementById('fc-card-inner');
+            if (!card || card.dataset.swiped) return;
+            if (!_fc.started) { fcBegin(); return; }
+            _fc.flipped = !_fc.flipped;
+            card.classList.toggle('flipped', _fc.flipped);
+            document.querySelector('.fcx-hint')?.remove();
+            fcAudioStart();
+        };
         window.fcNav = function (dir) {
             const total = _fc.words.length;
             const next = _fc.idx + dir;
@@ -2814,9 +2819,7 @@
             _fc.words = shuffleArr(fcFilteredWords());
             _fc.idx = 0; _fc.flipped = false; _fc.correct = 0; _fc.wrong = 0; _fc.marks = [];
             document.getElementById('fc-end-screen').style.display = 'none';
-            const subtitle = document.getElementById('fc-subtitle');
-            if (subtitle) subtitle.textContent = `${_fc.words.length} / ${_fc.rawWords.length} mots sélectionnés · Cliquez sur la carte pour révéler la réponse`;
-            const playEls = document.querySelectorAll('.fc-stage,.fc-progress-row,.fc-score-row,.fc-segments');
+            const playEls = document.querySelectorAll(FC_PLAY_SEL);
             if (_fc.words.length === 0) {
                 document.getElementById('fc-empty-state').style.display = '';
                 fcTimerStop();
@@ -2831,9 +2834,8 @@
         };
         window.fcSetMode = function (mode) {
             _fc.mode = mode;
-            document.querySelectorAll('.fc-mode-btn').forEach((b, i) => {
-                b.classList.toggle('active', ['alternate', 'kr', 'fr'][i] === mode);
-            });
+            _fc.flipped = false;
+            fcSyncControls();
             fcNav(0);  // re-render current card
         };
         window.fcShuffle = function () {
@@ -2841,18 +2843,23 @@
             _fc.idx = 0; _fc.flipped = false; _fc.correct = 0; _fc.wrong = 0; _fc.marks = [];
             fcNav(0);
         };
+        const FC_PLAY_SEL = '.fc-play,#fc-segments';  // ce qu'on masque en fin de série / sans carte
         function fcShowEnd() {
             fcTimerStop();
             fcAudioStop();
             document.getElementById('fc-end-screen').style.display = '';
             document.getElementById('fc-end-score').textContent = `${_fc.correct} / ${_fc.words.length}`;
-            document.querySelectorAll('.fc-stage,.fc-progress-row,.fc-score-row,.fc-segments').forEach(el => el.style.display = 'none');
+            document.querySelectorAll(FC_PLAY_SEL).forEach(el => el.style.display = 'none');
         }
-        window.fcRestart = function () { _fc.idx = 0; _fc.correct = 0; _fc.wrong = 0; _fc.flipped = false; _fc.marks = []; document.getElementById('fc-end-screen').style.display = 'none'; document.querySelectorAll('.fc-stage,.fc-progress-row,.fc-score-row,.fc-segments').forEach(el => el.style.display = ''); fcNav(0); };
+        window.fcRestart = function () { _fc.idx = 0; _fc.correct = 0; _fc.wrong = 0; _fc.flipped = false; _fc.marks = []; document.getElementById('fc-end-screen').style.display = 'none'; document.querySelectorAll(FC_PLAY_SEL).forEach(el => el.style.display = ''); fcNav(0); };
         document.addEventListener('keydown', e => {
             if (!document.getElementById('fc-card-inner')) return;
             // e.target peut être `document` (pas de .matches) — d'où le garde-fou
             if (e.target instanceof Element && e.target.closest('input,textarea,select')) return;
+            if (e.key === 'Escape') { fcSheet(false); return; }
+            if (document.getElementById('fcx-sheet')?.classList.contains('open')) return;
+            if (!_fc.started) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fcBegin(); } return; }
+            if (e.target instanceof Element && e.target.closest('button,a') && (e.key === ' ' || e.key === 'Enter')) return;  // bouton au clavier : son action
             if (e.key === ' ') { e.preventDefault(); fcFlip(); }
             if (e.key === 'ArrowRight') { e.preventDefault(); fcNav(1); }
             if (e.key === 'ArrowLeft') { e.preventDefault(); fcNav(-1); }

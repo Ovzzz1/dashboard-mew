@@ -6,9 +6,9 @@ Sortie : content/audio/{clé}.mp3, un fichier par texte unique, tous livres conf
 recalcule la même clé (fcAudioKey) pour retrouver le fichier :
 
     mot coréen     (col. 한글)                 préfixe ""     voix Hyunsu
-    traduction FR  (col. French)              préfixe "fr|"  voix Yvette (Ava si glose anglaise)
+    traduction FR  (col. French)              préfixe "fr|"  voix Yvette
     phrase KR      (col. Example Sentence)    préfixe "ks|"  voix Hyunsu
-    phrase FR      (col. Translated Sentence) préfixe "fs|"  voix Yvette (Ava si anglais)
+    phrase FR      (col. Translated Sentence) préfixe "fs|"  voix Yvette
 
 Voix Microsoft via edge-tts : gratuit, sans token. Idempotent : les fichiers présents
 sont sautés, donc relancer après ajout/modif de vocab ne génère que ce qui manque.
@@ -17,6 +17,7 @@ sont sautés, donc relancer après ajout/modif de vocab ne génère que ce qui m
     /tmp/tts/bin/python tools/gen_audio.py               # tout
     /tmp/tts/bin/python tools/gen_audio.py --dry-run     # liste ce qui manque
     /tmp/tts/bin/python tools/gen_audio.py --first 4A:5  # le 과 en cours d'abord
+    /tmp/tts/bin/python tools/gen_audio.py --prune       # retirer les clips de textes modifiés
 
 Si edge-tts renvoie 403 : mettre à jour le paquet (pip install -U edge-tts).
 """
@@ -34,13 +35,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "content" / "audio"
 VOICE_KR = "ko-KR-HyunsuMultilingualNeural"
 VOICE_FR = "fr-FR-YvetteNeural"
-VOICE_EN = "en-US-AvaMultilingualNeural"  # ~430 gloses du CSV sont en anglais (accepté par Matéo)
-EN_HINT = re.compile(r"\b(the|to|of|is|are|be|you|i|it|in|on|with|and|for|this|that|my|your|have|has|do|does|get|go|someone|something|thing|what|how|when|very)\b", re.I)
-FR_HINT = re.compile(r"[éèêàùçôîâûœ]|\b(le|la|les|un|une|des|de|du|et|être|avoir|faire|qqn|qqch|à)\b", re.I)
+# Depuis déc. 2026 toutes les traductions du vocab sont en français : une seule voix FR.
 
-
-def fr_or_en_voice(text: str) -> str:
-    return VOICE_EN if EN_HINT.search(text) and not FR_HINT.search(text) else VOICE_FR
 PER_ITEM_TIMEOUT = 30   # watchdog par fichier (pas de `timeout` sur cette machine)
 RETRIES = 3
 CONCURRENCY = 10
@@ -108,8 +104,7 @@ def collect_clips(first: str | None = None) -> list[tuple[str, str, str]]:
                 if not text:
                     continue
                 spoken = speech_kr_word(text) if clean == "kr_word" else text
-                v = fr_or_en_voice(text) if voice == VOICE_FR else voice
-                clips.append((audio_key(prefix, text), spoken, v))
+                clips.append((audio_key(prefix, text), spoken, voice))
     return list({c[0]: c for c in clips}.values())  # dédoublonné par clé, ordre conservé
 
 
@@ -137,12 +132,20 @@ async def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--first", help='générer ce 과 en premier, ex. "4A:5"')
+    ap.add_argument("--prune", action="store_true", help="supprimer les mp3 qui ne correspondent plus à aucun texte du vocab")
     args = ap.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
     clips = collect_clips(args.first)
     todo = [c for c in clips if not (OUT / f"{c[0]}.mp3").exists()]
     print(f"{len(clips)} clips uniques · {len(clips) - len(todo)} déjà générés · {len(todo)} à faire", flush=True)
+    if args.prune:
+        keep = {c[0] for c in clips}
+        orphans = [f for f in OUT.glob("*.mp3") if f.stem not in keep]
+        for f in orphans:
+            f.unlink()
+        print(f"{len(orphans)} clips orphelins supprimés", flush=True)
+        return 0
     if args.dry_run:
         for key, text, voice in todo:
             print(f"  {key}  {voice.split('-')[2]}  {text}")

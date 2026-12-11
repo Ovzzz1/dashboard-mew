@@ -3,7 +3,7 @@
 날씨,"météo, temps",오늘 날씨가 정말 좋아요.,Il fait vraiment beau aujourd’hui.,État du temps.
 바람이 강하다,vent fort,바람이 너무 강해요.,Le vent est très fort.,"Rafales, conditions venteuses."
 쌀쌀하다,frisquet,아침엔 좀 쌀쌀해요.,Il fait un peu frais le matin.,Frais désagréable.
-안개가 끼어 있다,il y a du brouillard,안개가 끼어 많아요,Il y a beaucoup de brouillard.,Visibilité réduite.
+안개가 끼어 있다,il y a du brouillard,안개가 많이 끼어 있어요.,Il y a beaucoup de brouillard.,Visibilité réduite.
 태풍이 오다,un typhon arrive,이번 주에 태풍이 와요.,Un typhon arrive cette semaine.,Alerte météo.
 태풍이 지나가다,le typhon passe,,Le typhon est déjà passé.,Après l’orage.
 햇빛이 강하다,soleil fort,오늘은 햇빛이 아주 강해요.,Le soleil tape fort aujourd’hui.,Protection solaire.
@@ -46,7 +46,7 @@
 시간을 들이다,consacrer du temps,시간을 충분히 들였어요.,J’y ai consacré assez de temps.,Investissement temporel.
 둘이서 갈게요,On y va à deux,예약은 둘이서 갈게요.,"Pour la résa, on sera deux.",Nombre de personnes.
 새벽,aube,새벽에 출발했어요.,Je suis parti à l’aube.,Très tôt le matin.
-시계탑,tour horloge,시게탑 앞에서 만나자.,On se voit devant la tour horloge.,Point de repère urbain.
+시계탑,tour de l'horloge,시계탑 앞에서 만나자.,On se voit devant la tour de l'horloge.,Point de repère urbain.
 패스트푸드점,fast-food,패스트푸드점에서 점심 먹었어요.,J’ai déjeuné au fast-food.,Chaîne/restauration rapide.
 해,"soleil, année (selon)",해가 강하게 비쳐요.,Le soleil brille fort.,Ici: astre solaire.
 해가 뜨다,le soleil se lève,해가 일찍 떴어요.,Le soleil s’est levé tôt.,Aube/lever du jour.
@@ -59,7 +59,7 @@
 살아 있는 생선,poisson vivant,살아 있는 생선을 팔아요.,On vend du poisson vivant.,Frais au marché/restaurant.
 ,,,,
 2과,,,,
-국사,nouilles,국사 시험을 준비해요.,Je prépare l’examen d’histoire coréenne.,"Étude de l’histoire coréenne (dynasties, guerres, culture). Matière scolaire qui met l’accent sur l’identité nationale."
+국사,histoire nationale (de Corée),국사 시험을 준비해요.,Je prépare l’examen d’histoire coréenne.,"Étude de l’histoire coréenne (dynasties, guerres, culture). Matière scolaire qui met l’accent sur l’identité nationale."
 닭 칼국수,soupe de nouilles et poulet,닭 칼국수를 두 그릇 시켰어요.,On a commandé deux bols de nouilles au poulet.,"Plat chaud, bouillon clair avec nouilles coupées à la main et poulet. Considéré comme réconfortant, souvent mangé les jours de pluie."
 나물,légumes assaisonnés,나물 반찬을 좋아해요.,J’aime les légumes assaisonnés.,Ensemble de légumes cuits ou crus relevés d’huile de sésame et sauce soja. Servis comme accompagnement (반찬).
 돌솥 비빔밥,bibimbap en bol de pierre,돌솥 비빔밥 하나 주세요.,"Un bibimbap en marmite, s’il vous plaît.","Version servie dans un bol de pierre brûlante : le riz croustille au fond, souvent garni de légumes, œuf et sauce gochujang."
@@ -112,13 +112,13 @@
 이야기 좀 하면서 기다리지요,Attendons en discutant un peu,"이야기 좀 하면서 기다리지요, 뭐.",Attendre tranquillement en discutant.,"Expression amicale, détendue : on ne presse pas les choses."
 이제 우리 차례예요,C’est notre tour maintenant,이제 우리 차례예요.,C’est enfin notre tour.,Expression typique dans une file d’attente ou un service.
 점심시간이 다 됐네요,C’est presque l’heure du déjeuner,점심시간이 다 됐네요.,Il est presque midi.,"Observation de situation, façon polie d’introduire une pause."
-속, intérieur/esrtomac (pas scientifique),속이 안 좋아요.,J’ai mal à l’estomac.,"Peut désigner soit l’intérieur du corps (胃), soit la « pensée intérieure ». Très fréquent avec verbes composés."
+속,intérieur ; estomac (sens courant),속이 안 좋아요.,J’ai mal à l’estomac.,"Peut désigner soit l’intérieur du corps (胃), soit la « pensée intérieure ». Très fréquent avec verbes composés."
 속이 불편하다,avoir l’estomac dérangé,기름진 음식 먹어서 속이 불편해요.,J’ai l’estomac barbouillé après avoir mangé gras.,Expression de malaise digestif ; peut aussi se dire figurativement (mal à l’aise).
 속이 시원하다,"être soulagé, se sentir bien",말하고 나니 속이 시원해요.,Je me sens soulagé après l’avoir dit.,"Expression d’un soulagement profond, soit physique, soit émotionnel."
 달콤하다,être doux/sucré,달콤한 디저트를 좋아해요.,J’aime les desserts sucrés.,"Désigne un goût sucré, mais peut aussi qualifier une parole ou atmosphère “douce”."
 거의,"presque, quasiment",거의 다 왔어요.,On est presque arrivés.,Adverbe de quasi-réalisation ; marque la proximité dans le temps ou la distance.
 그동안 잘 지내셨어요?,Vous alliez bien depuis le temps ?,그동안 잘 지내셨어요?,Comment allez-vous depuis tout ce temps ?,"Formule de retrouvailles polie et chaleureuse, souvent lors de rencontres après plusieurs semaines/mois."
-끓다,faire bouillir,물을 끓고 있어요.,je fais bouillir l'eau.,"Sert aussi pour “être en effervescence” (rage, passion, foule) selon le contexte."
+끓다,bouillir,물이 끓고 있어요.,L'eau est en train de bouillir.,"Sens figuré possible : être en ébullition (colère, passion, foule)."
 ,,,,
 ,,,,
 3과,,,,
@@ -155,15 +155,15 @@
 처방,ordonnance,의사가 처방을 해줬어요.,Le médecin m’a donné une ordonnance.,Document ou indication pharmaceutique listant médicaments et posologie.
 처방하다,prescrire,의사가 약을 처방했어요.,Le médecin a prescrit des médicaments.,Action du médecin; formelle et réglementée (certaines substances nécessitent ordonnance).
 환자,patient,환자가 많아서 대기 시간이 길어요.,"Il y a beaucoup de patients, l’attente est longue.","Personne recevant des soins médicaux; utilisé dans hôpitaux, cliniques."
-내려가다,descendre (e.g. : escalier); baisser (fièvre),열이 내려가서 한결 편해요.,"La fièvre a baissé, ça va mieux.","Mouvement vers le bas physique, ou diminution (température, intensité)."
+내려가다,"descendre (escalier, etc.) ; baisser (fièvre)",열이 내려가서 한결 편해요.,"La fièvre a baissé, ça va mieux.","Mouvement vers le bas physique, ou diminution (température, intensité)."
 급하다,"urgent, pressé",일이 급해서 병원에 빨리 갔어요.,"C’était urgent, je suis allé(e) vite à l’hôpital.",Sens d’urgence ou de précipitation; peut qualifier une situation médicale ou comportementale.
 급하게 먹다,manger trop vite,급하게 먹어서 체했어요.,J’ai mal digéré parce que j’ai mangé trop vite.,"Manger en hâte peut provoquer indigestion, reflux, étouffement; souvent déconseillé."
 차다,être froid / être plein,손이 차요. / 가방이 꽉 차요.,Mes mains sont froides. / Le sac est plein.,Mot polyvalent : froid au toucher (médical/confort) ou rempli; sens dépend du contexte.
 찬 음식,plat froid,감기 걸렸을 때 찬 음식은 피하세요.,Évitez les plats froids quand vous avez un rhume.,"Dans la pratique populaire, les aliments froids peuvent être déconseillés pour l’estomac ou lors d’un rhume."
 렌즈를 끼다,mettre des lentilles,아침에 렌즈를 끼고 출근해요.,Je mets mes lentilles le matin avant d’aller au travail.,Verbe standard pour insérer lentilles de contact; attention à l’hygiène (risques infectieux).
 약을 짓다,préparer un médicament (pharmacien / herboriste),약국에서 한약을 지어 드렸습니다.,Nous avons préparé l’herbe médicinale pour vous à la pharmacie.,S’emploie pour la préparation sur mesure (principalement en médecine traditionnelle ou officinale).
-많이 놀랐겠어요,Vous avez dû avoir très peur (ou être très surpris),많이 놀랐겠어요—괜찮으세요?,Vous avez dû être très choqué — ça va ?,"Expression empathique utilisée par médecins, infirmiers ou proches après un accident ou mauvaise nouvelle."
-어디 좀 봅시다,Laissez‑moi voir / Voyons ça,상처를 보세요—어디 좀 봅시다.,Regardez la blessure — voyons un peu.,Phrase professionnelle qu’un médecin/infirmier dira avant d’examiner une blessure ou symptôme.
+많이 놀랐겠어요,Vous avez dû avoir très peur (ou être très surpris),많이 놀랐겠어요. 괜찮으세요?,Vous avez dû avoir très peur. Ça va ?,"Expression empathique utilisée par médecins, infirmiers ou proches après un accident ou mauvaise nouvelle."
+어디 좀 봅시다,Laissez‑moi voir / Voyons ça,상처를 보세요. 어디 좀 봅시다.,Regardez la blessure. Voyons un peu.,Phrase professionnelle qu’un médecin/infirmier dira avant d’examiner une blessure ou symptôme.
 소화제,médicament digestif,소화제를 먹고 나니 속이 편해졌어요.,"Après le digestif, je me sens mieux.",Remède courant contre lourdeurs/brûlures d’estomac. S’achète facilement en pharmacie; souvent conseillé après repas copieux.
 식후,après le repas,이 약은 식후에 드세요.,Prenez ce médicament après le repas.,"Indication fréquente sur ordonnances/boîtes. Opposé: 식전 (avant repas), 식간 (entre repas)."
 약사,pharmacien,궁금한 점은 약사에게 물어보세요.,Posez vos questions au pharmacien.,"Professionnel qui délivre les médicaments, explique posologie/effets secondaires; premier conseil accessible."
@@ -175,7 +175,7 @@
 치료,"traitement, soin",적절한 치료가 필요해요.,Un traitement approprié est nécessaire.,"Processus de soins (médicaments, thérapies). Terme général, médical ou psychologique."
 치료를 받다,recevoir un traitement,병원에서 꾸준히 치료를 받고 있어요.,Je suis un traitement régulier à l’hôpital.,Formulation côté patient; insiste sur la continuité et l’encadrement professionnel.
 음식이 부드럽다,nourriture tendre,회복 중이라 음식이 부드러워요.,"En convalescence, la nourriture est tendre.","Texture facile à mâcher/digerer (죽, 두부…). Recommandée pour troubles digestifs ou dentaires."
-꾸준히,"continuellement, avec constance",꾸준히 운동하면 효과가 있어요.,Le sport régulier porte ses fruits.,Insiste sur la constance à long terme. Pas vraiment aussi structuré que 큐칙적 mais Valeur clé en santé/études/habitudes.
+꾸준히,"continuellement, avec constance",꾸준히 운동하면 효과가 있어요.,Le sport régulier porte ses fruits.,"Insiste sur la constance à long terme, moins structuré que 규칙적. Valeur clé en santé, études, habitudes."
 3일치,pour trois jours (quantité),약은 3일치로 처방됐어요.,Les médicaments sont pour trois jours.,Indique la durée couverte par l’ordonnance. Structure productive: N일치/N주치.
 뭐 잘못 드셨어요?,Vous avez mangé quelque chose de mauvais ?,배탈 나셨다구요? 뭐 잘못 드셨어요?,Vous avez mal au ventre? Vous avez mangé quelque chose de mauvais?,"Question typique du médecin pour suspecter intoxication/intolérance. Polie, conversationnelle."
 아이고,oh là là; mince…,"아이고, 많이 속상하셨겠어요.","Oh là là, ça a dû être pénible.","Interjection empathique ou surprise. Très naturel et fréquent, de ton familier à respectueux selon intonation."
@@ -201,7 +201,7 @@
 아깝다,regrettable (gâchis),이렇게 버리기엔 아깝네요.,Ce serait dommage de jeter ça.,"Sentiment de perte d’une ressource (temps, argent, effort). Nuance émotionnelle fréquente."
 돈이 아깝다,regretter l’argent dépensé,품질이 별로라 돈이 아까웠어요.,"Vu la qualité, j’ai regretté l’argent dépensé.",Variante concrète de 아깝다 centrée sur le coût/performance. Très idiomatique au quotidien.
 정신 건강,santé mentale,회사에서 정신 건강 프로그램을 운영해요.,L’entreprise propose un programme de santé mentale.,"Bien‑être psychique/émotionnel. Collocations: 상담(consultation), 관리(gestion), 회복(guérison)."
-스트레스가 쌓이다,accumuler du stress,마감이 겹쳐서 스트레스가 쌓였어요.,Les deadlines qui s’enchaînent m’ont stressé.,"Processus graduel; déclencheurs: travail, relations, santé. Souvent amène à “풀다/해소하다”."
+스트레스가 쌓이다,accumuler du stress,마감이 겹쳐서 스트레스가 쌓였어요.,Les échéances qui s’enchaînent m’ont stressé.,"Processus graduel; déclencheurs: travail, relations, santé. Souvent amène à “풀다/해소하다”."
 스트레스를 풀다,"déstresser, relâcher",음악 들으며 스트레스를 풀어요.,J’évacue le stress en écoutant de la musique.,"Verbe usuel pour méthodes personnelles (sport, hobbies, sauna, voyage)."
 스트레스 해소 방법,méthode pour réduire le stress,본인만의 스트레스 해소 방법이 있나요?,As‑tu ta méthode pour déstresser ?,"Expression nominale pour lister/recommander stratégies (명상, 달리기, 수다 등)."
 인기를 끌다,gagner en popularité,그 제품이 SNS에서 인기를 끌고 있어요.,Ce produit devient populaire sur les réseaux.,"Locution figée: “attirer la popularité/attention”. Contexte médias, tendances, marketing."
@@ -222,7 +222,7 @@ TV 홈쇼핑,télé-achat TV,TV 홈쇼핑에서 샀어요.,Je l’ai acheté via
 반복 기능,fonction répétition,반복 기능으로 다시 들어요.,Je réécoute avec la fonction répétition.,"Lecture en boucle (audio/vidéo), utile pour l’étude des langues."
 음성,"voix, audio",음성 안내가 나와요.,Une annonce vocale sort.,"Peut être “voix humaine” ou “audio” (assistant vocal, messages)."
 자동 응답 기능,répondeur automatique,자동 응답 기능을 설정했어요.,J’ai activé le répondeur.,"Réponse automatique (téléphone, service client, IoT)."
-취침 예약 기능,minuterie de veille / alarme telephone,취침 예약 기능으로 자동 종료돼요.,La minuterie éteint l’appareil.,Timer “sleep” pour TV/climatiseur/ventilateur la nuit.
+취침 예약 기능,minuterie de mise en veille (arrêt programmé),취침 예약 기능으로 자동 종료돼요.,La minuterie éteint l’appareil.,"Minuterie de mise en veille pour télé, climatiseur ou ventilateur la nuit."
 계산은 어떻게 해 드릴까요?,Comment souhaitez-vous payer ?,계산은 어떻게 해 드릴까요?,Comment désirez-vous régler ?,"Formule vendeur au moment du paiement (carte, espèces, mobile, sans contact)."
 이게 요즘 제일 잘 나가요,C’est ce qui se vend le mieux,이게 요즘 제일 잘 나가요.,C’est le best‑seller du moment.,Argument de vente courant; “잘 나가다” = forte demande.
 특별히 찾는 거 있으세요?,Cherchez-vous quelque chose en particulier ?,특별히 찾는 거 있으세요?,Vous cherchez quelque chose de précis ?,Ouverture de dialogue en magasin; polie et serviable.
@@ -234,8 +234,8 @@ TV 홈쇼핑,télé-achat TV,TV 홈쇼핑에서 샀어요.,Je l’ai acheté via
 돌려주다,"rendre, restituer",영수증을 돌려드릴게요.,Je vous rends le reçu.,Rendre un objet/argent; avec honorifique pour client.
 적당하다,"convenir, approprié",가격이 적당하네요.,Le prix est raisonnable.,Équilibre correct entre qualité/prix/taille.
 복잡하다,être complexe,,,
-사은품,freebie,,,
-편리하다,to be convenient,,,
+사은품,cadeau offert (à l’achat),,,
+편리하다,être pratique,,,
 버튼이 안 눌러지다,le bouton ne s’enfonce pas,버튼이 안 눌러져요.,Le bouton ne marche pas.,Symptôme de panne (mécanique/logicielle). À dire au SAV.
 빨래를 말리다,sécher le linge,베란다에서 빨래를 말렸어요.,J’ai fait sécher le linge au balcon.,Action de séchage (naturel ou machine).
 소음이 심해지다,le bruit s’intensifie,사용 중 소음이 심해졌어요.,Le bruit a empiré pendant l’usage.,"Plaintes fréquentes sur appareils (ventilateur, clim, frigo)."
@@ -247,7 +247,7 @@ TV 홈쇼핑,télé-achat TV,TV 홈쇼핑에서 샀어요.,Je l’ai acheté via
 무이자,sans intérêts,6개월 무이자 할부,Paiement en 6 mois sans intérêts,Terme promo lié aux cartes et financements.
 벨트,ceinture,벨트 구멍을 더 뚫었어요.,J’ai ajouté un trou à la ceinture.,Accessoire vestimentaire; parfois pièce machine (courroie) selon contexte.
 색깔,couleur,이 색깔로 할게요.,Je prendrai cette couleur.,Variante plus parlée que 색; choix esthétique produit.
-지볼,payment,,,
+지불,paiement,,,
 택배비,frais de livraison,택배비는 별도예요.,Les frais d’envoi sont en sus.,Coût d’expédition retour/aller. Terme très courant en e‑commerce coréen.
 품질,qualité (du produit),품질 보증 기간이 길어요.,La garantie qualité est longue.,"Concerne durabilité, finitions; “품질 보증서” = certificat."
 구입하다,"acheter, se procurer",온라인으로 구입했어요.,Je l’ai acheté en ligne.,Synonyme un peu plus formel de 사다/구매하다.
@@ -292,11 +292,11 @@ TV 홈쇼핑,télé-achat TV,TV 홈쇼핑에서 샀어요.,Je l’ai acheté via
 닫혀 있다,être fermé (porte),문이 닫혀 있어요.,La porte est fermée.,"État statique; ≠ 닫다 (fermer, action)."
 달려 있다,"être attaché, suspendu",열쇠고리에 카드가 달려 있어요.,Une carte est attachée au porte-clés.,Décrit un objet fixé/pendu à autre chose.
 들어 있다,"contenir, être à l’intérieur",가방에 지갑이 들어 있어요.,Le portefeuille est dans le sac.,Indique contenu interne; très courant pour signalements.
-떨어져 있다,être tombé / par terre,본체와 케이블이 떨어져 있어요.,Le câble est séparé du boîtier.,Indique distance/dispersion par rapport à un ensemble.
+떨어져 있다,"être tombé ; être séparé, éloigné",본체와 케이블이 떨어져 있어요.,Le câble est séparé du boîtier.,Indique distance/dispersion par rapport à un ensemble.
 쓰여 있다,il est écrit,표지에 이름이 쓰여 있어요.,Le nom est écrit sur la couverture.,Très utile pour lire ce qui figure sur un panneau/objet.
 열려 있다,être ouvert,창문이 열려 있어요.,La fenêtre est ouverte.,"État actuel, résultat d’une ouverture antérieure."
 켜져 있다,être allumé,불이 켜져 있어요.,La lumière est allumée.,"État électrique actif (écran, lampe, appareil)."
-빠뜨리다,to drop,,,
+빠뜨리다,"faire tomber (dans), laisser échapper ; oublier",,,
 "네, 그렇게 해요","Oui, faisons comme ça","네, 그렇게 해요.","Oui, faisons ainsi.",Acceptation polie d’une proposition. Courant en service/public.
 어떻게 하죠?,On fait comment ?,"표를 잃어버렸는데, 어떻게 하죠?","J’ai perdu mon billet, on fait comment ?",Demande d’instruction polie face à un problème.
 금도끼,hache d’or,금도끼를 잃어버린 나무꾼 이야기,L’histoire du bûcheron et de la hache d’or,Motif d’un conte moral coréen classique (honnêteté).
@@ -310,7 +310,7 @@ TV 홈쇼핑,télé-achat TV,TV 홈쇼핑에서 샀어요.,Je l’ai acheté via
 옛날이야기,conte traditionnel,아이들에게 옛날이야기를 들려줬어요.,J’ai raconté un conte aux enfants.,Récit folklorique avec morale.
 욕심,"cupidité, avidité",욕심을 부리면 안 돼요.,Il ne faut pas être avide.,Désir excessif; souvent négatif dans les morales.
 욕심이 많다,être très avide,그는 욕심이 많아요.,Il est très avide.,"Qualité négative; opposé moral à 정직함, 절제."
-갖다,"avoir, prendre",우산 좀 갖고 가요.,Prends un parapluie.,Forme contractée/coloquiale de 가지다; en composition (갖다 주다).
+갖다,"avoir, prendre",우산 좀 갖고 가요.,Prends un parapluie.,Forme contractée et familière de 가지다 ; en composition (갖다 주다).
 갖고 가다,emporter (avec soi),우산을 갖고 갔어요.,Il a emporté un parapluie.,“갖다 + 가다” = prendre et aller. Très usuel.
 나타나다,"apparaître, émerger",갑자기 요정이 나타났어요.,Une fée est apparue soudainement.,"Dans contes/rapports, apparition inattendue (personne/objet)."
 용서하다,pardonner,잘못을 용서했어요.,J’ai pardonné sa faute.,Dimension morale/relationnelle (réconciliation).
@@ -338,7 +338,7 @@ TV 홈쇼핑,télé-achat TV,TV 홈쇼핑에서 샀어요.,Je l’ai acheté via
 사과하다,s’excuser,늦어서 사과합니다.,Je m’excuse pour mon retard.,"Excuses formelles ou sincères. Formes: 미안해(요) (informel), 죄송합니다 (formel)."
 깜빡 잊어버리고 말을 못 했어,j’ai totalement oublié de dire…,깜빡 잊어버리고 말을 못 했어요.,J’ai complètement oublié de te le dire.,Formule très naturelle pour “oublier sans faire exprès”. Compléter la phrase après 말을.
 무슨 일이 생긴 줄 알았어요,je croyais qu’il t’était arrivé quelque chose,연락이 없길래 무슨 일이 생긴 줄 알았어요.,"Sans nouvelles, je croyais qu’il t’était arrivé un truc.",Expression empathique; “-줄 알았다” = “je pensais que…”.
-연락이 안 돼서 걱정했어요,pas de news donc j'etais inquiet,하루 종일 연락이 안 돼서 걱정했어.,J’ai stressé car je n’arrivais pas à te joindre.,Motif fréquent d’inquiétude ou d’explication d’un retard.
+연락이 안 돼서 걱정했어요,je m’inquiétais car je n’arrivais pas à te joindre,하루 종일 연락이 안 돼서 걱정했어.,J’ai stressé car je n’arrivais pas à te joindre.,Motif fréquent d’inquiétude ou d’explication d’un retard.
 날,jour (abréviation de “날짜/날”),청소하기로 한 날 잊었지?,"Tu as oublié le jour où on devait nettoyer, hein ?",Registre familier; s’emploie souvent avec un déterminant: “-하기로 한 날”.
 청소하기로 한 날,le jour prévu pour le ménage,청소하기로 한 날에 못 갔어.,Je n’ai pas pu venir le jour prévu pour le ménage.,Construction “-기로 하다” = décision/prévision. Met l’accent sur l’engagement initial.
 발표,présentation (orale),내일 수업에서 발표가 있어요.,J’ai une présentation demain en cours.,"Université/entreprise. Collocations: 발표 자료, 발표를 하다."
@@ -376,7 +376,7 @@ TV 홈쇼핑,télé-achat TV,TV 홈쇼핑에서 샀어요.,Je l’ai acheté via
 강의,cours magistral (leçon),오늘 강의가 취소됐어요.,Le cours d’aujourd’hui est annulé.,Cours à l’université; verbe: 강의를 듣다/하다.
 성적,"notes, résultats",이번 학기 성적이 좋아요.,Mes notes de ce semestre sont bonnes.,Bulletin universitaire; 성적표 = relevé.
 성적을 잘 받다,recevoir de bonnes notes,열심히 해서 성적을 잘 받았어요.,J’ai eu de bonnes notes en travaillant dur.,Expression fixe pour les résultats académiques.
-수료하다,achever (un cursus/certificat),교육 과정을 수료했어요.,J’ai achevé la formation.,"Diplôme d’achèvement, pas une “graduation” complète."
+수료하다,achever (un cursus/certificat),교육 과정을 수료했어요.,J’ai achevé la formation.,"Certificat de fin de formation, pas un diplôme complet."
 입학하다,entrer (dans un établissement),3월에 대학에 입학했어요.,Je suis entré(e) à l’université en mars.,Étape d’admission officielle. Opposé: 졸업하다.
 졸업장,diplôme (document),졸업장을 받았어요.,J’ai reçu mon diplôme.,Document officiel attestant la fin d’études.
 캠퍼스,campus,캠퍼스가 정말 넓어요.,Le campus est très grand.,Ensemble des bâtiments universitaires.
@@ -393,16 +393,16 @@ TV 홈쇼핑,télé-achat TV,TV 홈쇼핑에서 샀어요.,Je l’ai acheté via
 지사장,directeur de filiale,그는 서울 지사장이에요.,Il est le directeur de la filiale de Séoul.,Entreprise: chef d’antenne régionale.
 출연자,"intervenant, participant (émission)",출연자 명단을 공개했어요.,La liste des participants a été publiée.,TV/radio/événements.
 진행하다,animer un programme (TV),프로그램을 진행했어요.,J’ai animé le programme.,Aussi “faire avancer” un projet.
-국제 대학원,école doctorale/masters internationale,국제 대학원에 진학했어요.,J’ai intégré une graduate school internationale.,"Programmes anglophones, étudiants étrangers."
+국제 대학원,école doctorale/masters internationale,국제 대학원에 진학했어요.,J’ai intégré une école supérieure internationale.,"Programmes anglophones, étudiants étrangers."
 꿈을 이루다,réaliser un rêve,드디어 꿈을 이뤘어요.,J’ai enfin réalisé mon rêve.,Expression positive très courante.
-방송 아카데미,académie des médias (broadcasting),방송 아카데미에서 수업을 들었어요.,J’ai suivi des cours à une académie de médias.,Formations pratiques pour TV/radio/MC.
+방송 아카데미,académie de l’audiovisuel,방송 아카데미에서 수업을 들었어요.,J’ai suivi des cours à une académie de médias.,Formations pratiques pour TV/radio/MC.
 볼일이 있다,avoir des choses à faire,오늘은 볼일이 좀 있어요.,J’ai des trucs à faire aujourd’hui.,“Affaires personnelles” vagues; excuse neutre.
 해외 연수,stage/formation à l’étranger,해외 연수를 다녀왔어요.,J’ai fait une formation à l’étranger.,Séjours courts d’études/entreprise.
 맞긴 한데.....,"c’est vrai, mais…",맞긴 한데 조금 아쉬워요...,"C’est pas faux, mais c’est un peu dommage…",Concession + réserve; registre conversationnel.
 이게 얼마 만이에요?,Ça fait combien de temps !,"우와, 이게 얼마 만이에요?","Wow, ça fait si longtemps !",Retrouvailles chaleureuses; très naturel.
 너희,vous (pluriel familier),너희 어디 가?,Vous allez où ?,Familier entre proches; formel: 여러분/너희들 (entre amis).
 데모,démo; manifestation (selon contexte),게임 데모를 해 봤어요.,J’ai essayé la démo du jeu.,“Manifestation” = 시위/데모. Contexte clarifie.
-막걸리,makgeolli (vin de riz),막걸리에 파전이 최고죠.,"Makgeolli avec pancake coréen, le top.","Boisson traditionnelle, souvent associée aux sorties."
+막걸리,makgeolli (vin de riz),막걸리에 파전이 최고죠.,"Du makgeolli avec une galette coréenne, rien de mieux.","Boisson traditionnelle, souvent associée aux sorties."
 돌아다니다,"vadrouiller, circuler",캠퍼스를 돌아다녔어요.,J’ai flâné sur le campus.,"Mouvement informel, sans but précis."
 머리를 기르다,laisser pousser les cheveux,머리를 길렀어요.,J’ai laissé pousser mes cheveux.,Opposé: 머리를 자르다.
 사회 문제,problème de société,사회 문제에 대해 토론했어요.,On a débattu de questions sociales.,"Économie, inégalités, environnement, etc."
@@ -412,7 +412,7 @@ TV 홈쇼핑,télé-achat TV,TV 홈쇼핑에서 샀어요.,Je l’ai acheté via
 대상을 받다,recevoir le grand prix,그 작품이 대상을 받았어요.,Cette œuvre a reçu le grand prix.,Formule fixe de récompense.
 이불,"couette, couverture",이불을 털어서 말렸어요.,J’ai secoué et séché la couette.,Linge de lit; “이불 킥” = regret tardif (idiome).
 이불을 뒤집어쓰다,se cacher sous la couette,창피해서 이불을 뒤집어썼어요.,"Honteux, je me suis caché sous la couette.",Expression vivante pour gêne intense.
-제도,"système, policy",교육 제도를 개편했어요.,Le système éducatif a été réformé.,Contexte détermine: institutionnel ou “dessin technique”.
+제도,"système, régime (institutionnel)",교육 제도를 개편했어요.,Le système éducatif a été réformé.,Contexte détermine: institutionnel ou “dessin technique”.
 철학,philosophie,인생 철학을 정리했어요.,J’ai clarifié ma philosophie de vie.,Aussi matière scolaire/universitaire.
 후회,regret,후회가 많이 남아요.,J’ai beaucoup de regrets.,Sentiment post‑action.
 후회하다,regretter,그렇게 말한 걸 후회해요.,Je regrette d’avoir dit ça.,Verbe d’émotion; souvent avec -게 되다.
@@ -434,10 +434,10 @@ TV 홈쇼핑,télé-achat TV,TV 홈쇼핑에서 샀어요.,Je l’ai acheté via
 그만두고 싶었던 적이 한두 번이 아니에요,Ce n’est pas une ou deux fois que j’ai voulu tout arrêter,힘들 때마다 그만두고 싶었던 적이 한두 번이 아니에요.,"À chaque difficulté, j’ai souvent eu envie d’abandonner.",Tour intensif “한두 번이 아니다” = très souvent.
 며칠 하다가 그만두곤 해요,Je fais quelques jours puis j’abandonne souvent,운동은 며칠 하다가 그만두곤 해요.,"Le sport, je commence quelques jours puis j’arrête.",Habitude récurrente avec “-곤 하다”.
 시작이 반이라고 하잖아요,"On dit que commencer, c’est déjà la moitié",시작이 반이라고 하잖아요. 일단 시작해요.,"On dit que le début, c’est la moitié. Commençons.",Proverbe motivant.
-논문,"mémoire, thèse",논문 마감을 앞두고 있어요.,J’approche la deadline de ma thèse.,Travail académique long; collocations: 논문 제출/심사.
+논문,"mémoire, thèse",논문 마감을 앞두고 있어요.,La date limite de rendu de ma thèse approche.,Travail académique long; collocations: 논문 제출/심사.
 세월,le temps (qui passe) =  durée,세월이 참 빠르네요.,Le temps passe si vite.,Nuance poétique/nostalgique.
-일자리,job openings,좋은 일자리를 찾고 있어요.,Je cherche un bon emploi.,Terme socio‑éco pour opportunités d’emploi.
-돌아보다,rétrospecter,한 해를 돌아보니 많이 배웠어요.,"En regardant l’année passée, j’ai beaucoup appris.",Sens concret et figuré.
+일자리,"emploi, poste",좋은 일자리를 찾고 있어요.,Je cherche un bon emploi.,Terme socio‑éco pour opportunités d’emploi.
+돌아보다,"regarder en arrière, faire le bilan",한 해를 돌아보니 많이 배웠어요.,"En regardant l’année passée, j’ai beaucoup appris.",Sens concret et figuré.
 복학하다,reprendre ses études (après interruption),군 복무 후 복학했어요.,J’ai repris mes études après le service.,Opposé: 휴학하다 (interrompre).
 완성하다,"achever, finaliser",계획서를 완성했어요.,J’ai finalisé le plan.,"Produit fini, complet."
 진학하다,poursuivre des études (au niveau supérieur),대학원에 진학했어요.,J’ai poursuivi en master/doctorat.,Passage à un cycle supérieur.
@@ -452,13 +452,13 @@ TV 홈쇼핑,télé-achat TV,TV 홈쇼핑에서 샀어요.,Je l’ai acheté via
 상,"prix, récompense",공모전에서 상을 받았어요.,J’ai reçu un prix au concours.,"Catégories: 대상, 금상, 은상, 동상…"
 티켓,"billet, ticket",콘서트 티켓을 구했어요.,J’ai obtenu un ticket de concert.,Emprunt anglais; contexte spectacles/transport.
 노력하다,faire des efforts,끝까지 노력해 봅시다.,Faisons des efforts jusqu’au bout.,Valeur clé en contexte d’étude/travail.
-뛰다,courir; exceller (fam.),실력이 뛰어요.,Il/Elle est excellent(e).,Adjectival: “뛰어나다” = remarquable.
+뛰다,courir ; battre (cœur),심장이 빨리 뛰어요.,Mon cœur bat vite.,"Ne pas confondre avec 뛰어나다 = être remarquable, exceller."
 실천하다,mettre en pratique,계획을 세우고 실천하세요.,Faites un plan et mettez‑le en pratique.,Passer de l’intention à l’action.
 열리다,"s’ouvrir, avoir lieu",내일 회의가 열려요.,Une réunion a lieu demain.,Forme passive naturelle pour événements.
 대회가 열리다,un concours a lieu,전국 대회가 이번 주에 열려요.,Le championnat national a lieu cette semaine.,Collocation fixe avec 열리다.
 게으르다,être paresseux,게으르면 실천이 어렵죠.,"Quand on est flemmard, agir est difficile.",Adjectif d’état; contraire: 부지런하다.
 1등 (일등),"première place, n°1",수학 경시대회에서 1등 했어요.,J’ai fait premier au concours de maths.,S’emploie aussi pour “première place” au classement.
-작년 초,début de l’an dernier,작년 초에 프로젝트를 시작했어요.,J’ai démarré le projet début l’an dernier.,Marqueur temporel précis.
+작년 초,début de l’an dernier,작년 초에 프로젝트를 시작했어요.,J’ai démarré le projet début de l’an dernier.,Marqueur temporel précis.
 건강 관리,gestion de la santé,요즘 건강 관리를 철저히 해요.,Je gère ma santé de manière stricte.,"Somme d’habitudes (sommeil, sport, alimentation)."
 성적표,relevé de notes,성적표를 발급받았어요.,J’ai obtenu mon relevé de notes.,Document officiel des notes.
 실력,"compétence, niveau",실력이 많이 늘었네요.,Ton niveau a beaucoup monté.,Mesure qualitative de performance.

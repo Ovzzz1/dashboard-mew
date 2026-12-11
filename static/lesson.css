@@ -1,313 +1,218 @@
 /* ================================================================
-   Mew — charte « Hanji » appliquée aux documents de leçon
+   Mew — charte « Encre » appliquée aux documents de leçon (déc. 2026)
    ================================================================
    Les fichiers de content/lessons/ sont des documents HTML autonomes
-   qui embarquent leur propre feuille (bleu #0047a0, coins arrondis,
-   Inter). Ce fichier est injecté dans l'iframe APRÈS celle-ci et la
-   neutralise, sans qu'il faille réécrire les 17 fichiers de contenu.
+   qui embarquent leur propre feuille (bleu #0047a0, Inter). Ce fichier
+   est injecté dans l'iframe APRÈS celle-ci et la neutralise, sans qu'il
+   faille réécrire les 17 fichiers de contenu.
 
-   Il ne dépend d'aucune classe nouvelle : il cible exactement les
-   classes déjà produites par le générateur de leçons.
+   Objectif de cette version : LISIBILITÉ. Texte 18 px, coréen 22 px,
+   traductions en clair (plus d'italique fin), sections repérables d'un
+   coup d'œil (bandeau encre), formules en pastille noire, points de
+   grammaire en rouge, encadrés arrondis à fond teinté.
+   Il cible exactement les classes produites par le générateur de leçons.
    ================================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
 
 :root {
-    --ink:         #17191a;
-    --ink-soft:    #4c4f50;
-    --ink-mute:    #8e9192;
-    --ink-faint:   #b4b6b7;
-    --paper:       #ffffff;
-    --paper-alt:   #fafbfc;
-    --line:        #ededeb;
-    --line-soft:   #f2f2f0;
-    --pastel-red:  #c98d92;
-    --pastel-blue: #8fa8cc;
-    --accent-red:  #b0545c;
-    --accent-blue: #4a6fa5;
-    --tint-red:    #faeef0;
-    --tint-blue:   #eef2f8;
-    --status-known:    #2f9e5f;
-    --status-learning: #d98b1f;
-    --status-todo:     #cd2e3a;
-    --f-kr:   'Noto Serif KR', serif;
-    --f-ed:   'Newsreader', serif;
-    --f-ui:   'Outfit', system-ui, sans-serif;
-    --f-mono: 'JetBrains Mono', monospace;
+    --ink:        #17191a;
+    --ink-2:      #2b2e30;   /* texte courant : plus foncé qu'avant */
+    --ink-3:      #626669;   /* traductions, notes */
+    --ink-4:      #9a9ea0;
+    --paper:      #ffffff;
+    --soft:       #f5f5f3;   /* encadrés exemples */
+    --line:       #e6e6e3;
+    --red:        #c4313b;   /* points de grammaire */
+    --tint-red:   #fbeced;
+    --tint-blue:  #eef2f8;
+    --blue:       #3d5f99;
+    --tint-green: #eaf5ee;
+    --green:      #2f9e5f;
+    --hl:         #fff1b8;   /* surligneur */
+    --f-kr: 'Noto Serif KR', serif;
+    --f-ed: 'Newsreader', serif;
+    --f-ui: 'Pretendard', system-ui, sans-serif;
 }
 
 /* ---------- page & conteneur ---------- */
+html { -webkit-text-size-adjust: 100%; }
 body {
     background: var(--paper) !important;
-    color: var(--ink);
-    font-family: var(--f-ui);
-    line-height: 1.9;
-    padding: 46px 56px 80px !important;
+    color: var(--ink-2);
+    font: 400 18px/1.75 var(--f-ui);
+    padding: 48px 56px 80px !important;
+    -webkit-font-smoothing: antialiased;
 }
-
 .container {
-    max-width: 100% !important;
-    width: 100% !important;
-    margin: 0 !important;
-    background: var(--paper);
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    overflow: visible;
+    max-width: 100% !important; width: 100% !important; margin: 0 !important;
+    background: var(--paper); box-shadow: none !important; border-radius: 0 !important; overflow: visible;
 }
+/* largeur de lecture : ~70 caractères */
+.content { padding: 0 !important; max-width: 860px; }
 
-/* Largeur de ligne lisible : au-delà de ~1040px le texte devient pénible à
-   suivre. Aligné à gauche, la leçon garde toute la largeur disponible pour
-   les tableaux (voir plus bas). */
-.content { padding: 0 !important; max-width: 1040px; }
-
-/* ---------- en-tête du document ---------- */
+/* ---------- en-tête ---------- */
 .header {
-    background: var(--paper) !important;
-    color: var(--ink);
-    border-bottom: 1.5px solid var(--ink) !important;
-    padding: 0 0 28px !important;
-    margin-bottom: 56px;
+    background: var(--paper) !important; color: var(--ink);
+    border: 0 !important; padding: 0 !important; margin: 0 0 44px;
 }
-
-h1 {
-    font: 300 54px/1.08 var(--f-ed) !important;
-    color: var(--ink) !important;
-    margin-bottom: 14px !important;
-    letter-spacing: 0;
-}
-
 .header-subtitle {
-    font: 400 11px var(--f-ui);
-    letter-spacing: .24em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
+    display: inline-block; order: -1;
+    font: 600 13px var(--f-ui) !important; letter-spacing: .02em; text-transform: none;
+    color: var(--ink-3); background: var(--soft); border-radius: 99px; padding: 5px 13px;
+}
+h1 {
+    font: 500 46px/1.12 var(--f-ed) !important; color: var(--ink) !important;
+    margin: 0 0 14px !important; letter-spacing: -.01em;
 }
 
-/* ---------- titres de section ---------- */
+/* ---------- titres ---------- */
+/* Section : bandeau encre, repérable en faisant défiler */
 h2 {
-    font: 500 40px/1.25 var(--f-kr) !important;
-    color: var(--ink) !important;
-    border-bottom: none !important;
-    border-top: 1.5px solid var(--ink);
-    padding: 30px 0 0 !important;
-    margin: 88px 0 32px !important;
+    font: 700 25px/1.3 var(--f-ui) !important; color: #fff !important;
+    background: var(--ink); border: 0 !important; border-radius: 18px;
+    padding: 18px 26px !important; margin: 72px 0 28px !important;
+    scroll-margin-top: 24px;
 }
-/* le premier h2 suit déjà le filet du .header : pas de second trait */
-h2:first-of-type {
-    margin-top: 0 !important;
-    border-top: none;
-    padding-top: 0 !important;
-}
-/* la barre bleue verticale d'origine devant chaque h2 */
+h2:first-of-type { margin-top: 0 !important; }
 h2::before { display: none !important; }
 
 h3 {
-    font: 500 27px/1.4 var(--f-kr) !important;
-    color: var(--ink) !important;
-    margin: 54px 0 18px !important;
+    font: 700 23px/1.35 var(--f-ui) !important; color: var(--ink) !important;
+    margin: 44px 0 14px !important; letter-spacing: -.01em;
 }
-
 h4 {
-    font: 500 12px var(--f-ui) !important;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--ink-mute) !important;
-    margin: 36px 0 14px !important;
+    font: 600 19px/1.4 var(--f-ui) !important; color: var(--ink) !important;
+    text-transform: none !important; letter-spacing: 0 !important;
+    margin: 32px 0 12px !important;
 }
 
-p, li {
-    font-size: 16px;
-    line-height: 1.95;
-    color: var(--ink-soft);
-    margin-bottom: 18px;
-}
-ul, ol { margin: 22px 0; padding-left: 26px; }
-li { margin-bottom: 10px; padding-left: 4px; }
-li::marker { color: var(--ink-faint); }
-strong { color: var(--ink); font-weight: 600; }
+p, li { font-size: 18px; line-height: 1.75; color: var(--ink-2); margin-bottom: 14px; }
+ul, ol { margin: 16px 0 20px; padding-left: 26px; }
+li { margin-bottom: 8px; padding-left: 4px; }
+li::marker { color: var(--ink-4); }
+strong { color: var(--ink); font-weight: 700; }
 
-/* ---------- coréen & gloses ---------- */
+/* ---------- coréen & traductions ---------- */
 .korean {
-    font-family: var(--f-kr) !important;
-    font-size: 19px !important;
-    line-height: 1.75;
-    font-weight: 500;
-    color: var(--ink) !important;
+    font-family: var(--f-kr) !important; font-size: 22px !important; font-weight: 500;
+    line-height: 1.65; color: var(--ink) !important; margin-bottom: 2px;
 }
+/* coréen dans une phrase française : même corps que le texte, pas de saut */
+p .korean, li .korean, td .korean { font-size: 1.08em !important; }
 
-/* marquage du point de grammaire : encre appuyée, pas de couleur —
-   les couleurs saturées restent réservées aux statuts. */
+/* point de grammaire : rouge franc, gras */
 .grammar-red {
-    color: var(--ink) !important;
-    font-weight: 700 !important;
-    border-bottom: 1.5px solid var(--pastel-red);
-    padding-bottom: 1px;
+    color: var(--red) !important; font-weight: 700 !important;
+    border: 0 !important; padding: 0 !important;
 }
 
+/* traduction : lisible, pas d'italique fin */
 .french-translation {
-    font: 300 15px/1.7 var(--f-ed) !important;
-    font-style: italic !important;
-    color: var(--ink-mute) !important;
-    display: block;
-    margin-top: 10px;
+    display: block; margin: 0 0 16px !important;
+    font: 400 16.5px/1.6 var(--f-ui) !important; font-style: normal !important;
+    color: var(--ink-3) !important;
 }
 
-/* ---------- encadrés ---------- */
-.example-box {
-    background: var(--paper-alt) !important;
-    border: 1px solid var(--line) !important;
-    border-left: 2px solid var(--pastel-blue) !important;
-    border-radius: 0 !important;
-    padding: 26px 30px !important;
-    margin: 32px 0 !important;
+/* ---------- blocs ---------- */
+.direction-block, .example-box {
+    background: var(--soft) !important; border: 0 !important; border-radius: 18px !important;
+    padding: 22px 26px !important; margin: 16px 0 24px !important;
 }
-
-.error-box {
-    background: var(--tint-red) !important;
-    border: 1px solid #f2dfe1 !important;
-    border-left: 2px solid var(--status-todo) !important;
-    border-radius: 0 !important;
-    padding: 24px 28px !important;
-    margin: 24px 0 !important;
-}
-
-.success-box {
-    background: var(--paper) !important;
-    border: 1px solid var(--line) !important;
-    border-left: 2px solid var(--status-known) !important;
-    border-radius: 0 !important;
-    padding: 24px 28px !important;
-    margin: 24px 0 !important;
-}
-
-/* dernier paragraphe d'un encadré : pas de marge morte en bas */
-.example-box > :last-child,
-.error-box > :last-child,
-.success-box > :last-child { margin-bottom: 0 !important; }
-
-/* Note / règle : encadré clair à filet.
-   Volontairement PAS en encre pleine : .note-box apparaît ~130 fois dans les
-   leçons ; le bloc encre est un accent rare (aside « Note de 강인 »), l'utiliser
-   partout noierait la page. */
 .note-box, .rule-box {
-    background: var(--paper) !important;
-    border: 1px solid var(--line) !important;
-    border-left: 2px solid var(--ink) !important;
-    border-radius: 0 !important;
-    padding: 26px 30px !important;
-    margin: 32px 0 !important;
+    background: var(--tint-blue) !important; border: 0 !important; border-radius: 18px !important;
+    padding: 22px 26px !important; margin: 24px 0 !important;
 }
-.note-box > :last-child, .rule-box > :last-child { margin-bottom: 0 !important; }
+.error-box {
+    background: var(--tint-red) !important; border: 0 !important; border-radius: 18px !important;
+    padding: 20px 24px !important; margin: 20px 0 !important;
+}
+.success-box {
+    background: var(--tint-green) !important; border: 0 !important; border-radius: 18px !important;
+    padding: 20px 24px !important; margin: 20px 0 !important;
+}
+.direction-block > :last-child, .example-box > :last-child, .note-box > :last-child,
+.rule-box > :last-child, .error-box > :last-child, .success-box > :last-child { margin-bottom: 0 !important; }
 
-/* ---------- pastilles & emphases ---------- */
+/* étiquette d'encadré (💡 Astuce, 📍 Exemple…) : pastille */
 .tip-badge {
-    display: inline-block;
-    background: transparent !important;
-    color: var(--ink-mute) !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    margin: 0 8px 0 0 !important;
-    font: 400 10px var(--f-ui) !important;
-    letter-spacing: .2em;
-    text-transform: uppercase;
+    display: inline-block; margin: 0 8px 6px 0 !important; padding: 4px 12px !important;
+    background: var(--ink) !important; color: #fff !important; border: 0 !important; border-radius: 99px !important;
+    font: 600 13.5px/1.4 var(--f-ui) !important; letter-spacing: 0; text-transform: none;
 }
-.note-box .tip-badge, .rule-box .tip-badge { color: var(--accent-red) !important; }
+.example-box .tip-badge { background: var(--ink-3) !important; }
+.error-box .tip-badge { background: var(--red) !important; }
+.success-box .tip-badge { background: var(--green) !important; }
+
+/* formule : la structure à retenir, en pastille encre */
+.formula {
+    display: block; width: fit-content; max-width: 100%;
+    background: var(--ink) !important; color: #fff !important; border: 0 !important; border-radius: 14px !important;
+    font: 600 20px/1.5 var(--f-kr) !important;
+    padding: 12px 20px !important; margin: 18px 0 !important;
+}
+.formula .grammar-red { color: #ff9aa1 !important; }
 
 .super-important {
-    background: var(--tint-red) !important;
-    color: var(--ink) !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 2px 6px !important;
-    font-weight: 600 !important;
+    background: var(--tint-red) !important; color: var(--red) !important; border: 0 !important;
+    border-radius: 6px !important; padding: 1px 7px !important; font-weight: 700 !important;
 }
-
 .highlight-yellow {
-    background: var(--tint-blue) !important;
-    color: var(--ink) !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 2px 6px !important;
-    font-weight: 500 !important;
-}
-
-/* ---------- formule ---------- */
-.formula {
-    background: var(--paper-alt) !important;
-    border: 1px solid var(--line) !important;
-    border-radius: 0 !important;
-    font-family: var(--f-mono) !important;
-    font-size: 15px !important;
-    line-height: 1.8;
-    color: var(--ink) !important;
-    padding: 24px 28px !important;
-    margin: 28px 0 !important;
+    background: var(--hl) !important; color: var(--ink) !important; border: 0 !important;
+    border-radius: 5px !important; padding: 1px 6px !important; font-weight: 600 !important;
 }
 
 /* ---------- tableaux ---------- */
-/* Les tableaux de conjugaison sont larges : on les affranchit de la largeur
-   de lecture du texte, et ils défilent seuls plutôt que de pousser la page. */
 table {
-    border-collapse: collapse !important;
-    border: 1px solid var(--line) !important;
-    border-radius: 0 !important;
-    margin: 32px 0 !important;
-    overflow: visible;
-    width: 100%;
+    border-collapse: separate !important; border-spacing: 0; width: 100%;
+    border: 1px solid var(--line) !important; border-radius: 16px !important; overflow: hidden;
+    margin: 20px 0 28px !important;
 }
 th {
-    background: var(--paper-alt) !important;
-    color: var(--ink-mute) !important;
-    font: 400 10.5px var(--f-ui) !important;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    padding: 16px 20px !important;
-    border-bottom: 1px solid var(--line) !important;
-    text-align: left;
+    background: var(--ink) !important; color: #fff !important;
+    font: 700 15px var(--f-ui) !important; letter-spacing: 0; text-transform: none;
+    padding: 14px 18px !important; border: 0 !important; text-align: center !important;
+    vertical-align: middle;
 }
 td {
-    padding: 18px 20px !important;
-    border-bottom: 1px solid var(--line-soft) !important;
-    font-size: 15.5px;
-    line-height: 1.8;
-    color: var(--ink-soft);
+    padding: 14px 18px !important; border: 0 !important; border-bottom: 1px solid var(--line) !important;
+    background: var(--paper) !important;
+    font-size: 17px; line-height: 1.6; color: var(--ink-2);
+    text-align: center !important; vertical-align: middle;
 }
-tr:hover { background: var(--paper-alt) !important; }
-
-.recap-table { border: 1px solid var(--ink) !important; }
-.recap-table th {
-    background: var(--ink) !important;
-    color: var(--paper) !important;
-}
+th *, td * { text-align: center !important; }
+tr:last-child td { border-bottom: 0 !important; }
+td.korean { font-size: 20px !important; }
+tr:hover td { background: #fafafa !important; }
+.recap-table th { background: var(--ink) !important; color: #fff !important; }
 
 /* ---------- fiches de vocabulaire ---------- */
 .vocab-card {
-    background: var(--paper) !important;
-    border: 1px solid var(--line) !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 14px 16px !important;
+    background: var(--paper) !important; border: 1px solid var(--line) !important;
+    border-radius: 14px !important; box-shadow: none !important; padding: 14px 16px !important;
 }
-.vocab-word { font: 500 17px var(--f-kr) !important; color: var(--ink) !important; }
-.vocab-def  { font: 300 13px var(--f-ed) !important; font-style: italic; color: var(--ink-mute) !important; }
+.vocab-word { font: 600 20px var(--f-kr) !important; color: var(--ink) !important; }
+.vocab-def  { font: 400 15px var(--f-ui) !important; font-style: normal; color: var(--ink-3) !important; }
 
 /* ---------- divers ---------- */
-a { color: var(--accent-blue); }
-code { font-family: var(--f-mono); font-size: .92em; }
-hr { border: none; border-top: 1px solid var(--line); margin: 28px 0; }
+a { color: var(--blue); }
+code { font-family: var(--f-ui); font-weight: 600; font-size: .95em; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 
-/* Seuil bas volontairement : l'iframe de leçon partage la largeur avec le
-   panneau d'exercices, elle fait donc ~700px sur un écran de portable. Un
-   seuil à 900px y déclencherait l'échelle compacte en permanence. */
+/* Seuil bas : l'iframe partage la largeur avec la colonne de droite. */
 @media (max-width: 600px) {
-    body { padding: 26px 18px 48px !important; }
+    body { padding: 24px 18px 48px !important; font-size: 17px; }
     h1 { font-size: 32px !important; }
-    h2 { font-size: 26px !important; margin: 56px 0 22px !important; padding-top: 22px !important; }
-    h3 { font-size: 20px !important; margin: 36px 0 14px !important; }
-    p, li, td { font-size: 15px; }
-    .korean { font-size: 17px !important; }
-    .example-box, .note-box, .rule-box { padding: 18px 20px !important; margin: 24px 0 !important; }
+    h2 { font-size: 20px !important; padding: 14px 18px !important; border-radius: 14px; margin: 52px 0 20px !important; }
+    h3 { font-size: 20px !important; margin: 34px 0 12px !important; }
+    h4 { font-size: 17.5px !important; }
+    p, li { font-size: 17px; }
+    td { font-size: 16px; padding: 12px 14px !important; }
+    th { padding: 12px 14px !important; }
+    .korean { font-size: 20px !important; }
+    .french-translation { font-size: 15.5px !important; }
+    .formula { font-size: 17px !important; padding: 10px 16px !important; }
+    .direction-block, .example-box, .note-box, .rule-box { padding: 18px 18px !important; border-radius: 16px !important; }
     .error-box, .success-box { padding: 16px 18px !important; }
-    .formula { padding: 16px 18px !important; font-size: 13.5px !important; }
-    th, td { padding: 12px 14px !important; }
+    table { display: block; overflow-x: auto; }
 }
