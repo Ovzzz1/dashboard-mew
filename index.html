@@ -2562,7 +2562,8 @@
             fcUpdateLevelButtons();
             if (!_fc.started) { fcAudioRenderBtn(); return; }
             fcTimerStart();  // chaque arrivée sur une carte relance le chrono
-            fcAudioStart();  // et la séquence audio de la carte
+            fcAudioStop();   // et la séquence audio, toujours depuis le début
+            fcAudioStart();
         }
         // « Commencer » (ou arrivée après un 1er toucher) : chrono + son démarrent.
         window.fcBegin = function () {
@@ -2667,32 +2668,57 @@
         // Fichiers pré-générés par tools/gen_audio.py dans content/audio/{clé}.mp3,
         // clé = sha1(préfixe + texte brut du CSV)[:16] : "" mot KR, "fr|" traduction,
         // "ks|" phrase KR, "fs|" phrase FR. Séquence jouée en boucle jusqu'à la fin
-        // du chrono : (mot KR → traduction) × FC_AUDIO_WORD_REPS, puis phrase KR →
-        // phrase FR, puis on recommence. Démarre dès que le 한글 est visible (de suite
-        // pour une carte 한글 → FR, au retournement pour FR → 한글) ; retourner la carte
-        // ne la relance pas. Coupée quand le chrono est en pause, reprise au clip en cours.
+        // du chrono : voir FC_AUDIO_SEQ. Repart du début à chaque arrivée sur une
+        // carte ; retourner la carte ne la relance pas. Coupée quand le chrono est en pause, reprise au clip en cours.
         const FC_AUDIO_GAP = 1500;       // ms de silence entre deux clips
-        const FC_AUDIO_WORD_REPS = 3;    // répétitions du couple mot KR → traduction
-        let _fcAudio = { el: null, timer: null, token: 0, list: [], pos: 0, cardKey: null, running: false };
+        let _fcAudio = { el: null, timer: null, token: 0, list: [], pos: 0, cardKey: null, running: false, unlocked: false, blocked: false };
+        // UN SEUL lecteur pour tous les clips. Sur mobile (iOS surtout), un lecteur
+        // créé puis lancé hors d'un geste direct (après un délai, un calcul, le
+        // passage automatique à la carte suivante) est bloqué : la boucle s'arrêtait.
+        // Un lecteur déverrouillé une fois par un toucher peut ensuite enchaîner
+        // tous les clips en changeant simplement de source.
+        function fcAudioEl() {
+            if (!_fcAudio.el) { _fcAudio.el = new Audio(); _fcAudio.el.preload = 'auto'; }
+            return _fcAudio.el;
+        }
+        // 50 ms de silence (WAV 8 bits) joués pendant un geste : déverrouille le lecteur.
+        const FC_SILENCE = (() => {
+            const n = 400, b = new DataView(new ArrayBuffer(44 + n));
+            const w = (o, str) => [...str].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+            w(0, 'RIFF'); b.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true);
+            b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true);
+            b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, 'data'); b.setUint32(40, n, true);
+            for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
+            return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+        })();
+        function fcAudioUnlock() {
+            if (_fcAudio.unlocked) return;
+            const el = fcAudioEl();
+            if (_fcAudio.running) return;  // un clip joue déjà : le lecteur est donc libre
+            el.src = FC_SILENCE;
+            el.play().then(() => { _fcAudio.unlocked = true; }).catch(() => {});
+        }
         function fcAudioOn() { return localStorage.getItem('mew_fc_audio') !== '0'; }
         async function fcAudioKey(prefix, text) {
             const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(prefix + text));
             return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
         }
+        // Séquence fixe, la même quelle que soit la carte (côté KR ou FR, arrivée
+        // par ouverture, swipe, note ou chrono) : mot FR, mot KR, mot FR, mot KR,
+        // mot FR, puis phrase KR, phrase FR, phrase KR, phrase FR ; puis on reboucle.
+        const FC_AUDIO_SEQ = ['fw', 'kw', 'fw', 'kw', 'fw', 'ks', 'fs', 'ks', 'fs'];
         async function fcAudioPlaylist(w) {
             const url = async (p, t) => t ? `content/audio/${await fcAudioKey(p, t)}.mp3` : null;
             const [kw, fw, ks, fs] = await Promise.all([url('', w.hangul), url('fr|', w.french), url('ks|', w.example), url('fs|', w.translated)]);
-            const list = [];
-            for (let i = 0; i < FC_AUDIO_WORD_REPS; i++) list.push(kw, fw);
-            list.push(ks, fs);
-            return list.filter(Boolean);
+            const clip = { kw, fw, ks, fs };
+            return FC_AUDIO_SEQ.map(k => clip[k]).filter(Boolean);
         }
         // Coupe le son sans oublier où on en est (pause du chrono).
         function fcAudioHalt() {
             _fcAudio.token++;
             _fcAudio.running = false;
             clearTimeout(_fcAudio.timer);
-            if (_fcAudio.el) { _fcAudio.el.onended = _fcAudio.el.onerror = null; _fcAudio.el.pause(); _fcAudio.el = null; }
+            if (_fcAudio.el) { _fcAudio.el.onended = _fcAudio.el.onerror = null; _fcAudio.el.pause(); }
             fcAudioUi(false);
         }
         function fcAudioUi(playing) { document.getElementById('fcx')?.classList.toggle('is-playing', playing); }
@@ -2710,18 +2736,27 @@
             if (token !== _fcAudio.token || !document.getElementById('fc-card-inner')) return;
             const list = _fcAudio.list;
             if (!list.length || misses >= list.length) { fcAudioHalt(); return; }  // aucun fichier dispo
-            const el = new Audio(list[_fcAudio.pos % list.length]);
-            _fcAudio.el = el;
+            const el = fcAudioEl();
+            el.onended = el.onerror = null;
+            el.src = list[_fcAudio.pos % list.length];
+            let done = false;
             const next = (miss) => {
-                if (token !== _fcAudio.token) return;
+                if (token !== _fcAudio.token || done) return;
+                done = true;
                 _fcAudio.pos = (_fcAudio.pos + 1) % list.length;
                 fcAudioUi(false);
                 _fcAudio.timer = setTimeout(() => fcAudioPlayAt(token, miss ? misses + 1 : 0), miss ? 0 : FC_AUDIO_GAP);
             };
             el.onended = () => next(false);
             el.onerror = () => next(true);  // clip pas encore généré : on saute
-            el.play().then(() => fcAudioUi(true))
-                .catch(err => { if (err.name === 'NotAllowedError') fcAudioHalt(); });  // son bloqué avant 1re interaction
+            el.play().then(() => { _fcAudio.unlocked = true; _fcAudio.blocked = false; fcAudioUi(true); })
+                .catch(err => {
+                    if (token !== _fcAudio.token) return;
+                    // Son bloqué par le navigateur : on s'arrête sur ce clip et on
+                    // reprend au prochain toucher (voir l'écouteur plus bas).
+                    if (err.name === 'NotAllowedError') { _fcAudio.blocked = true; fcAudioHalt(); }
+                    else if (err.name !== 'AbortError') next(true);
+                });
         }
         // (Re)prend la lecture de la carte courante. Nouvelle carte → séquence depuis
         // le début ; même carte (retournement, reprise après pause) → on ne relance
@@ -2733,18 +2768,16 @@
             if (cardKey !== _fcAudio.cardKey) fcAudioStop();
             if (!w || !_fc.started || !fcAudioOn() || _fcTimer.paused) { fcAudioHalt(); return; }
             if (_fcAudio.running) return;  // déjà en cours sur cette carte : on ne relance pas
-            // 1er démarrage seulement quand le 한글 est visible ; une fois lancée sur
-            // cette carte, la séquence continue même si on la retourne côté FR.
-            const krVisible = fcDir() === 'kr' || _fc.flipped;
-            if (!krVisible && _fcAudio.cardKey !== cardKey) return;
             fcAudioHalt();
             _fcAudio.running = true;
             const token = _fcAudio.token;
             if (_fcAudio.cardKey !== cardKey) {
                 _fcAudio.cardKey = cardKey;
-                _fcAudio.list = await fcAudioPlaylist(w);
-                _fcAudio.pos = 0;
+                const list = await fcAudioPlaylist(w);
                 if (token !== _fcAudio.token) return;  // carte changée pendant le calcul
+                _fcAudio.list = list;
+                _fcAudio.pos = 0;
+                [...new Set(list)].forEach(u => fetch(u).catch(() => {}));  // préchargement : pas de trou entre deux clips
             }
             fcAudioPlayAt(token, 0);
         }
@@ -2753,11 +2786,17 @@
             fcSyncControls();
             fcAudioStart();
         };
-        // Les navigateurs bloquent le son avant toute interaction : à la première
-        // touche / au premier clic, on relance la carte courante.
-        ['keydown', 'pointerdown'].forEach(evt => document.addEventListener(evt, () => {
-            if (document.getElementById('fc-card-inner') && _fc.started && fcAudioOn()) { _fcAudio.running = false; fcAudioStart(); }
-        }, { once: true, capture: true }));
+        // Les navigateurs bloquent le son avant toute interaction : à chaque
+        // touche / clic sur les flashcards, on déverrouille le lecteur (une fois)
+        // et, si un clip a été bloqué, on relance la carte courante.
+        // Sur écran tactile, seuls touchend / pointerup / click comptent comme geste
+        // (pas pointerdown) : on écoute tous ceux-là, sur toutes les pages, pour que
+        // le lecteur soit déjà déverrouillé en arrivant sur les flashcards.
+        ['keydown', 'pointerup', 'touchend', 'click'].forEach(evt => document.addEventListener(evt, () => {
+            fcAudioUnlock();
+            if (!document.getElementById('fc-card-inner')) return;
+            if (_fcAudio.blocked && _fc.started && fcAudioOn()) { _fcAudio.blocked = false; _fcAudio.running = false; fcAudioStart(); }
+        }, { capture: true }));
 
         // Barre de segments : un segment par carte de la session, coloré par la
         // note donnée. Le segment courant est en encre, les non notés en filet.
